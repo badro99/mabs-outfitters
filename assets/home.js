@@ -102,16 +102,13 @@
   const frame = () => {
     queued = false;
     const vh = innerHeight;
-    const hr = hero.getBoundingClientRect(), p = ease(clamp(-hr.top / (hr.height - vh)));
-    // walk toward the middle cabin as you scroll
-    stage.style.transform = RM ? '' : `scale(${1 + .45 * p})`;
-    cap.classList.toggle('on', p > .9);
-    const mr = mp.getBoundingClientRect(), k = Math.round(clamp((vh * .85 - mr.top) / (mr.height + vh * .35)) * mws.length);
+        const mr = mp.getBoundingClientRect(), k = Math.round(clamp((vh * .85 - mr.top) / (mr.height + vh * .35)) * mws.length);
     mws.forEach((s, i) => s.classList.toggle('on', i < k || RM));
     const er = edImg.parentElement.getBoundingClientRect(); if (er.bottom > 0 && er.top < vh) edImg.style.transform = `translateY(${(er.top / vh - .5) * -8}%)`;
   };
   const req = () => { if (!queued) { queued = true; requestAnimationFrame(frame) } };
   addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); frame();
+  setTimeout(() => cap.classList.add('on'), RM ? 0 : 900);
 
   /* intro: 1.6 s, then the trowel polishes the wall */
   const intro = $('#intro');

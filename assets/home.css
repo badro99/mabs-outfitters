@@ -12,12 +12,12 @@
 .intro-skip{position:absolute;bottom:28px;left:50%;translate:-50% 0;opacity:.55}
 
 /* ── hero: the shop's three tadelakt cabins, the lit sign above the middle one ── */
-.hero{position:relative;height:160vh;--band:clamp(120px,26vh,280px)}
-@media (max-width:640px){.hero{--band:clamp(110px,19vh,200px)}}
-.hero-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-/* the stage scales as one piece: wall above, photo, sign */
-.hero-stage{position:absolute;inset:0;transform-origin:50% 64%;will-change:transform;
-  background:radial-gradient(ellipse 34% 70% at 50% 100%,rgba(255,226,180,.35),transparent 70%),linear-gradient(90deg,#c39868,#d8b085 22%,#e2b682 50%,#d8b085 78%,#c39868)}
+.hero{position:relative}
+/* one screen, scrolls away normally: no pin, no zoom, so the photo is always shown at its own sharpness */
+.hero-pin{position:relative;height:100vh;height:100svh;overflow:hidden}
+/* the wall above the photo, matched to the photo's plaster */
+.hero-stage{position:absolute;inset:0;
+  background:radial-gradient(ellipse 34% 70% at 50% 100%,rgba(255,226,180,.3),transparent 70%),linear-gradient(90deg,#d99c60,#efab65 22%,#f2ae69 50%,#e6a463 78%,#d09457)}
 .hero-stage::before{content:"";position:absolute;left:0;right:0;top:0;height:50%;pointer-events:none;opacity:.5;mix-blend-mode:soft-light;
   background:url(../img/tadelakt-sable.jpg) center top/cover no-repeat}
 /* the photo frame is placed by home.js: the outer edges of the side cabins meet the screen edges, room kept above for the sign */
@@ -40,7 +40,6 @@
 .hero-caption{position:absolute;left:var(--gut);bottom:9vh;max-width:min(520px,80vw);color:var(--ivory);z-index:3;opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .9s var(--ease)}
 .hero-caption.on{opacity:1;transform:none}
 .hero-caption .serif{font-size:clamp(26px,2.6vw,40px);line-height:1.12;margin-top:12px;text-shadow:0 2px 24px rgba(30,25,21,.35)}
-@media (max-width:640px){.hero{height:140vh}}
 /* the home page has no top bar: only the menu (left) and the bag (right) float over the cabins */
 body[data-page=home] .hd,body[data-page=home] .hd.solid,body[data-page=home].menu-on .hd{background:none;pointer-events:none;padding-top:14px;padding-bottom:14px}
 body[data-page=home] .hd .logo,body[data-page=home] .hd .nav,body[data-page=home] .bag-lab{display:none}
@@ -52,17 +51,6 @@ body[data-page=home] .bag-btn .ic{width:23px;height:23px}
 body[data-page=home] .bag-btn .n{position:absolute;right:3px;top:5px;min-width:16px;height:16px;padding:0 4px;border:0;border-radius:8px;background:var(--ink);color:var(--ivory);font-size:10px}
 body[data-page=home] .bag-btn .n:empty,body[data-page=home] .bag-btn[data-n="0"] .n{display:none}
 body.dark[data-page=home] .bag-btn .n{background:var(--ivory);color:var(--ink)}
-/* the menu drops down from the top-left corner: a small ivory card, no blur behind it */
-@media (min-width:641px){
-  body[data-page=home] .mnav{inset:62px auto auto var(--gut);width:300px;padding:26px 30px 24px;justify-content:flex-start;
-    background:var(--ivory);color:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:6px;
-    box-shadow:0 24px 60px -20px rgba(46,38,32,.45),0 0 0 1px rgba(46,38,32,.06);transition:clip-path .55s var(--ease)}
-  body[data-page=home] .mnav nav{gap:2px}
-  body[data-page=home] .mnav nav a{font-size:30px;line-height:1.3}
-  body[data-page=home] .mnav-foot{margin-top:22px;padding-top:18px;border-top:1px solid rgba(46,38,32,.14);font-size:13px;gap:8px}
-  body[data-page=home].menu-on .hd{color:var(--ink)}
-}
-
 
 /* ── manifesto ─────────────────────────────────────────── */
 .manifesto{padding-top:24vh;padding-bottom:20vh;text-align:center}
