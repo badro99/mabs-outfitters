@@ -9,29 +9,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css?v=17">
-<link rel="stylesheet" href="assets/pages.css?v=17">
+<link rel="stylesheet" href="assets/base.css?v=18">
+<link rel="stylesheet" href="assets/pages.css?v=18">
 </head>
 <body data-page="collection">
 <main id="top">
   <header class="col-head">
     <div><span class="eyebrow tick">Automne · hiver</span><h1 class="display" style="margin-top:14px">Collection</h1></div>
-    <p class="lede">Sept pièces cette saison, en petites quantités. Toutes en boutique, à Tanger.</p>
+    <p class="lede">Neuf pièces cette saison, en petites quantités. Toutes en boutique, à Tanger.</p>
   </header>
   <div class="col-body">
-    <div class="filter-bar"><div class="filters" id="filters" role="group" aria-label="Filtrer"><span class="pill" id="pill"></span></div><p class="count num" id="count" aria-live="polite"></p></div>
+    <div class="filter-bar"><div class="filters" id="filters" role="group" aria-label="Filtrer"><span class="pill" id="pill"></span></div></div>
     <section class="arcade" id="arcade" aria-label="Pièces"></section>
   </div>
   <footer data-shell></footer>
 </main>
-<script src="assets/catalog.js?v=17"></script>
-<script src="assets/shell.js?v=17"></script>
+<script src="assets/catalog.js?v=18"></script>
+<script src="assets/shell.js?v=18"></script>
 <script>
 (() => {
   const M = Mabs, P = M.P, $ = M.$, $$ = M.$$;
   const cats = ['Tout', ...new Set(M.COL.map(id => P[id].cat))];
   const ed = `<article class="ed" data-cat="*">
-      <a class="ar" href="${M.url('trench-olive')}" data-piece="trench-olive"><img src="img/hero-2.jpg?v=2" alt="Trench long olive sur mannequin, blouse à pois et jean large" loading="lazy"></a>
+      <a class="ar" href="${M.url('trench-olive')}" data-piece="trench-olive"><img src="img/look-olive.webp" alt="Un mannequin en trench long olive, blouse à pois et jean large" loading="lazy"></a>
       <div><span class="eyebrow tick">Le look</span><h2 class="display">Olive, pois et denim.</h2><p>Le trench long ouvert sur la blouse à pois, avec le jean large. Trois pièces, une tenue, <span class="num">${M.fmt(P['trench-olive'].p + P.pois.p + P.jean.p)}</span>.</p>
       <button class="btn ghost" type="button" data-look="trench-olive,pois,jean">Toute la tenue</button></div></article>`;
   const cards = M.COL.map(id => M.cardHtml(id).replace('<article class="card ', `<article data-cat="${P[id].cat}" class="card `));
@@ -46,11 +46,9 @@
     const b = $(`#filters [data-f="${c}"]`) || $('#filters [data-f="Tout"]'); c = b.dataset.f;
     $$('#filters button').forEach(o => o.setAttribute('aria-pressed', o === b)); movePill(b);
     const run = () => {
-      let n = 0;
       let k = 0;
       $$('#arcade > *').forEach(el => { const show = c === 'Tout' ? true : el.dataset.cat === c; el.classList.toggle('hide', !show); if (!show) return;
-        if (el.classList.contains('ed')) { k = 0; return } el.classList.toggle('mid', k % 3 === 1); k++; n++ });
-      $('#count').textContent = n + (n > 1 ? ' pièces' : ' pièce');
+        if (el.classList.contains('ed')) { k = 0; return } el.classList.toggle('mid', k % 3 === 1); k++ });
     };
     if (document.startViewTransition && !M.RM) document.startViewTransition(run); else run();
     history.replaceState(null, '', c === 'Tout' ? location.pathname : '#' + encodeURIComponent(c));

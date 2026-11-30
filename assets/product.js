@@ -70,7 +70,7 @@
     ${outs.length ? `<a class="notify" href="${M.wa('Bonjour Mabs, pouvez-vous me prévenir si « ' + x.n + ' » revient en ' + outs.join(' ou ') + ' ?')}" target="_blank" rel="noopener">Votre taille est partie ? Me prévenir sur WhatsApp</a>` : ''}
     <div class="buy"><button class="btn" type="button" id="add">Choisir une taille</button></div>
     <a class="ask" href="${M.wa('Bonjour Mabs, une question sur « ' + x.n + ' » :')}" target="_blank" rel="noopener">${ic('i-chat')}Une question ? Écrire à la boutique</a>
-    <ul class="perks"><li>${ic('i-swap')}Échange sous 3 jours après l'achat</li><li>${ic('i-pin')}En boutique, à ${M.SHOP.city}</li><li>${ic('i-chat')}Commande sur WhatsApp, au ${M.SHOP.waTxt}</li></ul>
+    <ul class="perks"><li>${ic('i-swap')}Échange sous 3 jours après l'achat</li><li>${ic('i-pin')}En boutique, à ${M.SHOP.city}</li><li>${ic('i-truck')}Livraison, paiement à la réception</li></ul>
     <details class="acc" open><summary>Matière${ic('i-add')}</summary><div class="acc-b">${x.mat}</div></details>
     <details class="acc"><summary>Coupe et taille${ic('i-add')}</summary><div class="acc-b">${x.fit}</div></details>
     <details class="acc"><summary>Entretien${ic('i-add')}</summary><div class="acc-b">${x.care}</div></details>

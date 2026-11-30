@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/cabines-v5.jpg" media="(min-width:641px)"><link rel="preload" as="image" href="img/cabine-solo-v4.jpg" media="(max-width:640px)">
-<link rel="stylesheet" href="assets/base.css?v=17">
-<link rel="stylesheet" href="assets/home.css?v=17">
+<link rel="stylesheet" href="assets/base.css?v=18">
+<link rel="stylesheet" href="assets/home.css?v=18">
 </head>
 <body data-page="home">
 
@@ -182,15 +182,21 @@ l-12 25 -253 0 c-183 0 -256 -3 -265 -12z"/></g></g></svg>
       <div class="arrows"><button type="button" id="railL" aria-label="Précédent"><svg class="ic"><use href="#i-left"/></svg></button><button type="button" id="railR" aria-label="Suivant"><svg class="ic"><use href="#i-right"/></svg></button></div></div>
   </section>
 
-  <section class="editorial" aria-labelledby="ed-h">
-    <div class="wrap ed-grid">
-      <div class="ed-img" data-reveal><img id="edImg" src="img/m-trench-camel.jpg?v=2" onerror="this.onerror=null;this.src='img/campaign-2.jpg'" alt="Trench court camel, polo rayé et jean brut" loading="lazy"></div>
-      <div class="ed-txt" data-reveal>
-        <span class="eyebrow tick">03 · Le look de la semaine</span>
-        <h2 class="display" id="ed-h">Le camel tient tout l'hiver.</h2>
-        <p>Trench court, polo rayé marine, jean brut à jambe large. Trois pièces qui se portent ensemble ou séparément, avec ce que vous avez déjà.</p>
-        <div class="ed-pieces" id="edPieces"></div>
-        <button class="btn ghost" type="button" data-look="trench-camel,polo,jean">Voir la tenue</button>
+  <section class="looks" id="looks" aria-labelledby="lk-h">
+    <!-- a second window: the photo is the section, two looks on the right, the words on the bare wall at left -->
+    <div class="lk-stage">
+      <div class="lk-photo">
+        <picture><source media="(max-width:1099px)" srcset="img/looks-solo.jpg"><img src="img/looks-wide.jpg" alt="Deux mannequins devant un mur en tadelakt sable : trench long olive, blouse à pois et jean brut debout près d'une jarre et de branches d'olivier ; pull torsadé crème et jupe plissée en daim chocolat assise sur un banc en tadelakt" loading="lazy"></picture>
+        <button class="hot" style="--x:53.4%;--y:51%;--mx:16.9%;--my:57%" data-q="trench-olive" aria-label="Trench long olive"><span class="tip">Trench long olive</span></button>
+        <button class="hot" style="--x:60.5%;--y:25%;--mx:29.4%;--my:30%" data-q="pois" aria-label="Blouse à pois chocolat"><span class="tip">Blouse à pois chocolat</span></button>
+        <button class="hot" style="--x:58.6%;--y:72.7%;--mx:25.8%;--my:75%" data-q="jean" aria-label="Jean large brut"><span class="tip">Jean large brut</span></button>
+        <button class="hot" style="--x:80%;--y:43%;--mx:71.3%;--my:42.8%" data-q="maille" aria-label="Pull torsadé crème"><span class="tip">Pull torsadé crème</span></button>
+        <button class="hot" style="--x:80.5%;--y:72.7%;--mx:71.3%;--my:68.5%" data-q="jupe" aria-label="Jupe plissée en daim"><span class="tip">Jupe plissée en daim</span></button>
+      </div>
+      <div class="lk-side" data-reveal>
+        <span class="eyebrow tick">03 · Les looks de la semaine</span>
+        <h2 class="display" id="lk-h">Deux façons de porter l’hiver.</h2>
+        <div class="lk-looks" id="lkLooks"></div>
       </div>
     </div>
   </section>
@@ -198,8 +204,8 @@ l-12 25 -253 0 c-183 0 -256 -3 -265 -12z"/></g></g></svg>
   <footer data-shell></footer>
 </main>
 
-<script src="assets/catalog.js?v=17"></script>
-<script src="assets/shell.js?v=17"></script>
-<script src="assets/home.js?v=17"></script>
+<script src="assets/catalog.js?v=18"></script>
+<script src="assets/shell.js?v=18"></script>
+<script src="assets/home.js?v=18"></script>
 </body>
 </html>

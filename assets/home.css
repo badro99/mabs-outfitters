@@ -95,18 +95,30 @@ body.dark[data-page=home] .bag-btn .n{background:var(--ivory);color:var(--ink)}
 /* ── collection rail ───────────────────────────────────── */
 .collection{padding:16vh 0 20vh}
 
-/* ── editorial: one tall arch ──────────────────────────── */
-.editorial{padding:4vh 0 22vh}
-.ed-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(28px,6vw,110px);align-items:center}
-.ed-img{aspect-ratio:1122/1402;max-height:88vh;border-radius:50% 50% 4px 4px/40% 40% 4px 4px;overflow:hidden;position:relative;justify-self:end;width:100%}
-.ed-img img{width:100%;height:116%;object-fit:cover;will-change:transform}
-.ed-txt h2{font-size:clamp(44px,5.6vw,96px);margin:18px 0 26px}
-.ed-txt p{max-width:36ch;margin-bottom:30px}
-.ed-pieces{display:flex;gap:14px;margin:6px 0 30px}
-.ed-pieces a{width:clamp(70px,7vw,104px);text-align:center;font-size:12px;line-height:1.3}
-.ed-pieces img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:50% 50% 3px 3px/38% 38% 3px 3px;margin-bottom:8px;transition:box-shadow .5s ease}
-.ed-pieces a:hover img{box-shadow:0 0 0 1.5px var(--glow),0 0 24px rgba(255,236,190,.7)}
-@media (max-width:860px){.ed-grid{grid-template-columns:1fr}.ed-img{justify-self:stretch}}
+/* ── les looks: a second window, the photo is the section, the words on the bare wall at left ── */
+.looks{position:relative;margin-top:6vh}
+.lk-stage{position:relative}
+.lk-photo{position:relative;aspect-ratio:1536/880;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}
+.lk-photo picture,.lk-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.lk-side{position:absolute;z-index:2;left:var(--gut);width:min(36%,560px);top:7%;bottom:10%;display:flex;flex-direction:column;justify-content:center}
+.lk-side .eyebrow{margin-bottom:14px}
+.lk-side h2{font-size:clamp(44px,4.4vw,80px);margin:0 0 clamp(18px,2.4vw,34px)}
+/* the knit and the pois are pale: a dark ring keeps the dots readable on them */
+.lk-photo .hot::before{box-shadow:0 0 0 3px rgba(46,38,32,.42),0 2px 10px rgba(0,0,0,.3)}
+.lk-looks{display:grid;gap:clamp(18px,2.2vw,30px)}
+.lk h3{font-size:clamp(20px,1.6vw,26px);line-height:1.15;margin:0 0 6px;font-weight:400;letter-spacing:-.015em}
+.lk ol{list-style:none;border-top:1px solid var(--line)}
+.lk li{border-bottom:1px solid var(--line)}
+.lk li a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;font-size:15px;transition:padding .4s var(--ease)}
+.lk li a:hover{padding-left:10px}
+.lk .lk-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px}
+.lk .lk-foot .num{font-size:15px}
+.lk .btn{height:42px;padding:0 20px;font-size:12px}
+@media (max-width:1099px){
+  .lk-photo{aspect-ratio:1122/1402}
+  .lk-photo .hot{left:var(--mx);top:var(--my)}
+  .lk-side{position:static;width:auto;padding:40px var(--gut) 0;display:block}
+}
 
 /* the menu blurs the page; the hero words step back so they never sit under the menu links */
 body.menu-on .hero-caption{opacity:0}

@@ -44,8 +44,18 @@ window.Mabs = window.Mabs || {};
       d: 'Laine mélangée, taille haute, plis devant, jambe très large. Il tombe jusqu’au sol.',
       mat: 'Laine et viscose mélangées.', fit: 'Taille haute, jambe large et longue. La longueur s’ajuste en boutique.',
       care: 'Nettoyage à sec.', with: ['cuir', 'polo'] },
+    'maille': { n: 'Pull torsadé crème', p: 590, cat: 'Hauts', color: 'Écru', hex: '#e6d6bb', ...pic('maille'),
+      sz: ['S', 'M', 'L'], out: [], left: { S: 1, M: 2, L: 1 },
+      d: 'Grosse maille torsadée, col rond, épaules tombantes. Le pull qu’on garde jusqu’en mars.',
+      mat: 'Laine et alpaga mélangés.', fit: 'Ample, légèrement court. Prenez votre taille habituelle.',
+      care: 'Lavage à la main à froid, séchage à plat.', with: ['jupe', 'trench-olive'] },
+    'jupe': { n: 'Jupe plissée en daim', p: 890, cat: 'Bas', color: 'Chocolat', hex: '#5a3a26', ...pic('jupe'),
+      sz: ['XS', 'S', 'M', 'L'], out: ['XS'], left: { S: 1, M: 1, L: 1 },
+      d: 'Daim souple, plis fins, taille haute. Elle tombe à mi-mollet et bouge à chaque pas.',
+      mat: 'Daim de chèvre souple, doublure viscose.', fit: 'Taille haute, longueur mi-mollet.',
+      care: 'Chez un spécialiste du cuir. Évitez la pluie.', with: ['maille', 'cuir'] },
   };
-  M.COL = ['trench-olive', 'pois', 'jean', 'trench-camel', 'cuir', 'pantalon', 'polo'];
+  M.COL = ['trench-olive', 'pois', 'jean', 'maille', 'jupe', 'trench-camel', 'cuir', 'pantalon', 'polo'];
   M.VIT = ['trench-camel', 'polo', 'jean', 'cuir', 'pantalon'];
   M.stockOf = id => Object.values(M.P[id].left).reduce((s, n) => s + n, 0);
   M.firstSize = id => M.P[id].sz.find(s => !M.P[id].out.includes(s) && (M.P[id].left[s] ?? 1) > 0) || M.P[id].sz[0];

@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css?v=17">
-<link rel="stylesheet" href="assets/pages.css?v=17">
+<link rel="stylesheet" href="assets/base.css?v=18">
+<link rel="stylesheet" href="assets/pages.css?v=18">
 </head>
 <body data-page="boutique">
 <main id="top">
@@ -24,25 +24,6 @@
     <div class="b-door"><img id="doorImg" src="img/s-interior.jpg" alt="L'intérieur de la boutique, murs en tadelakt et portants en bois"></div>
   </header>
 
-  <section class="craft" aria-labelledby="craft-h">
-    <div class="craft-grid">
-      <div class="craft-steps">
-        <header class="craft-intro"><span class="eyebrow tick">Le mur</span><h2 class="display" id="craft-h">Ce que vous touchez en entrant.</h2><p>Les murs de la boutique sont en tadelakt, l'enduit de chaux des hammams. Trois gestes, dans cet ordre.</p></header>
-        <article class="craft-step" data-i="0"><span class="n">01</span><h3 class="display">La chaux</h3><p>Le tadelakt part d'une chaux, posée en plusieurs couches sur le mur. C'est elle qui donne ce grain sable et ces nuances qui changent avec la lumière.</p></article>
-        <article class="craft-step" data-i="1"><span class="n">02</span><h3 class="display">Le galet</h3><p>Encore humide, l'enduit est serré à la main avec un galet, longtemps, jusqu'à devenir lisse. À vous : frottez l'image pour la polir.</p></article>
-        <article class="craft-step" data-i="2"><span class="n">03</span><h3 class="display">Le savon noir</h3><p>Pour finir, on le frotte au savon noir. Le mur devient doux, un peu brillant, et il garde la chaleur. On n'a pas trouvé mieux pour mettre un trench en valeur.</p></article>
-      </div>
-      <div class="craft-pin" id="pin">
-        <img class="on" src="img/s-chaux.jpg" alt="Une main étale la chaux au platoir, un seau de chaux au pied du mur" onerror="this.src='img/s-wall.jpg'">
-        <img src="img/s-hands.jpg" alt="Des mains polissent le mur avec un galet">
-        <img src="img/s-soap.jpg" alt="Un trench camel accroché contre le mur poli, un bol de savon noir">
-        <canvas class="matte" id="matte" aria-hidden="true"></canvas>
-        <span class="matte-hint eyebrow" id="matteHint" aria-hidden="true">Frottez pour polir</span>
-        <i class="sheen" aria-hidden="true"></i>
-      </div>
-    </div>
-  </section>
-
   <section class="find" id="trouver" data-dark aria-labelledby="find-h">
     <span class="eyebrow tick">Nous trouver</span>
     <h2 class="display" id="find-h">Tanger</h2>
@@ -51,8 +32,8 @@
   </section>
   <footer data-shell></footer>
 </main>
-<script src="assets/catalog.js?v=17"></script>
-<script src="assets/shell.js?v=17"></script>
+<script src="assets/catalog.js?v=18"></script>
+<script src="assets/shell.js?v=18"></script>
 <script>
 (() => {
   const M = Mabs, S = M.SHOP, $ = M.$, $$ = M.$$;
@@ -61,35 +42,6 @@
     <a href="${M.wa('Bonjour Mabs, j’ai une question sur une pièce.')}" target="_blank" rel="noopener"><span class="eyebrow">WhatsApp</span><b class="num">${S.waTxt}</b><span style="opacity:.7;font-size:14px">Une taille, une question</span></a>
     <a href="tel:${S.tel}"><span class="eyebrow">Téléphone</span><b class="num">${S.telTxt}</b><span style="opacity:.7;font-size:14px">Appelez la boutique</span></a>
     <a href="https://instagram.com/${S.ig}" target="_blank" rel="noopener"><span class="eyebrow">Instagram</span><b>@${S.ig}</b><span style="opacity:.7;font-size:14px">Les arrivages, en premier</span></a>`;
-
-  /* craft: the pinned arch follows the step in view */
-  const imgs = $$('.craft-pin img');
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    $$('.craft-step').forEach(s => s.classList.toggle('on', s === e.target));
-    imgs.forEach((im, k) => im.classList.toggle('on', k === +e.target.dataset.i));
-    pin.classList.toggle('polish', +e.target.dataset.i === 1);
-  }), { rootMargin: '-45% 0px -45% 0px' });
-  $$('.craft-step').forEach(s => io.observe(s));
-  $$('.craft-step')[0].classList.add('on');
-
-  /* step 02: the visitor polishes the picture. A matte lime layer sits on the pinned image and the pointer rubs it away. */
-  const pin = $('#pin'), cv = $('#matte'), cx = cv.getContext('2d'); let polished = false, rubs = 0;
-  const paint = () => { const r = pin.getBoundingClientRect(); cv.width = Math.round(r.width / 3); cv.height = Math.round(r.height / 3);
-    cx.globalCompositeOperation = 'source-over'; cx.fillStyle = 'rgba(226,212,190,.96)'; cx.fillRect(0, 0, cv.width, cv.height);
-    // soft clouds of chalky lime, light and shadow, no speckle
-    for (let k = 0; k < 46; k++) { const x = Math.random() * cv.width, y = Math.random() * cv.height, rr = 40 + Math.random() * 90, lt = Math.random() < .55;
-      const c = lt ? '246,239,225' : '208,190,162', g = cx.createRadialGradient(x, y, 0, x, y, rr); g.addColorStop(0, `rgba(${c},${lt ? .34 : .26})`); g.addColorStop(1, `rgba(${c},0)`);
-      cx.fillStyle = g; cx.fillRect(x - rr, y - rr, rr * 2, rr * 2) } };
-  const covered = () => { const d = cx.getImageData(0, 0, cv.width, cv.height).data; let a = 0, n = 0; for (let k = 3; k < d.length; k += 64) { a += d[k] > 150; n++ } return a / n };
-  let lastP = null;
-  const dab = (x, y) => { const g = cx.createRadialGradient(x, y, 0, x, y, 20); g.addColorStop(0, 'rgba(0,0,0,.9)'); g.addColorStop(1, 'rgba(0,0,0,0)'); cx.fillStyle = g; cx.fillRect(x - 20, y - 20, 40, 40) };
-  const rub = e => { if (polished || !pin.classList.contains('polish')) return; const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / 3, y = (e.clientY - r.top) / 3;
-    cx.globalCompositeOperation = 'destination-out';
-    if (lastP && e.type === 'pointermove') { const dx = x - lastP[0], dy = y - lastP[1], n = Math.min(40, Math.ceil(Math.hypot(dx, dy) / 5)); for (let k = 1; k <= n; k++) dab(lastP[0] + dx * k / n, lastP[1] + dy * k / n) } else dab(x, y);
-    lastP = [x, y]; $('#matteHint').classList.add('gone');
-    if (++rubs % 8 === 0 && covered() < .5) { polished = true; pin.classList.add('shine'); } };
-  if (!M.RM) { paint(); pin.addEventListener('pointermove', rub); pin.addEventListener('pointerleave', () => lastP = null); cv.addEventListener('mousedown', e => e.preventDefault()); pin.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && pin.classList.contains('polish')) e.preventDefault(); rub(e) }); addEventListener('resize', () => { if (!polished) paint() }) } else pin.classList.add('shine');
 
   /* door: slow parallax inside the arch */
   const door = $('#doorImg');

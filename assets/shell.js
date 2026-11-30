@@ -12,7 +12,7 @@ window.Mabs = window.Mabs || {};
   M.clamp = clamp;
 
   /* sprite (icons + logo symbols) */
-  fetch('assets/sprite.svg').then(r => r.text()).then(t => { const d = document.createElement('div'); d.setAttribute('aria-hidden', 'true'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; d.innerHTML = t; document.body.prepend(d) }).catch(() => {});
+  fetch('assets/sprite.svg?v=2').then(r => r.text()).then(t => { const d = document.createElement('div'); d.setAttribute('aria-hidden', 'true'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; d.innerHTML = t; document.body.prepend(d) }).catch(() => {});
   const ic = (id, cls = 'ic') => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
   M.ic = ic;
 
@@ -149,10 +149,65 @@ window.Mabs = window.Mabs || {};
     }
     const tot = bag.reduce((s, x) => s + P[x.id].p, 0);
     const html = `<h3 class="display" id="drH" style="margin:4px 0 16px">Panier</h3><ul class="bag-list">${bag.map((x, i) => `<li><img src="${P[x.id].img}" alt=""><div><div>${P[x.id].n}</div><div style="opacity:.6;font-size:14px">Taille ${x.size} · <span class="num">${fmt(P[x.id].p)}</span></div></div><button class="rm" type="button" data-i="${i}">Retirer</button></li>`).join('')}</ul>`;
-    const act = `<div class="bag-total"><span>Total</span><span class="num">${fmt(tot)}</span></div><a class="btn" id="bPay" target="_blank" rel="noopener">${ic('i-chat')}Commander sur WhatsApp</a>`;
+    const act = `<div class="bag-total"><span>Total</span><span class="num">${fmt(tot)}</span></div><p class="cod-note">${ic('i-truck')}Paiement à la livraison, en espèces.</p><button class="btn" type="button" id="bGo">Commander</button>`;
     M.openDrawer(html, act, 'Panier');
     $$('#drBody .rm').forEach(b => b.onclick = () => { M.removeBag(+b.dataset.i); M.openBag() });
-    $('#bPay').href = M.wa('Bonjour Mabs, je voudrais commander :\n' + bag.map(x => '· ' + P[x.id].n + ', taille ' + x.size).join('\n') + '\nTotal indicatif : ' + fmt(tot));
+    $('#bGo').onclick = M.checkout;
+  };
+
+  /* cash on delivery: the customer's details, then a confirmation. Nothing is paid online. */
+  const CO_KEY = 'mabsCustomer';
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  M.checkout = () => {
+    if (!bag.length) return M.openBag();
+    const tot = bag.reduce((s, x) => s + P[x.id].p, 0);
+    let me = {}; try { me = JSON.parse(localStorage.getItem(CO_KEY) || '{}') } catch (e) {}
+    const v = k => esc(me[k] || '');
+    const html = `<h3 class="display" id="drH" style="margin:4px 0 6px">Livraison</h3>
+      <p class="desc" style="margin-bottom:20px">On vous appelle pour confirmer, puis on livre. Vous payez à la réception.</p>
+      <form class="co" id="coForm" novalidate>
+        <label class="co-f"><span>Nom et prénom</span><input name="name" autocomplete="name" required value="${v('name')}"></label>
+        <label class="co-f"><span>Téléphone</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 00 00 00 00" required value="${v('tel')}"></label>
+        <label class="co-f"><span>Ville</span><input name="city" autocomplete="address-level2" required value="${v('city') || M.SHOP.city}"></label>
+        <label class="co-f"><span>Adresse</span><textarea name="addr" rows="2" autocomplete="street-address" placeholder="Quartier, rue, immeuble, étage" required>${v('addr')}</textarea></label>
+        <label class="co-f"><span>Note pour le livreur <i>facultatif</i></span><input name="note"></label>
+      </form>
+      <div class="co-sum"><span>${bag.length} pièce${bag.length > 1 ? 's' : ''}</span><span class="num">${fmt(tot)}</span></div>`;
+    const act = `<p class="cod-note">${ic('i-truck')}Paiement à la livraison · <span class="num">${fmt(tot)}</span></p><button class="btn" type="submit" form="coForm" id="coGo">Confirmer la commande</button><button class="co-back" type="button" id="coBack">Retour au panier</button>`;
+    M.openDrawer(html, act, 'Commande');
+    $('#coBack').onclick = M.openBag;
+    const f = $('#coForm');
+    const check = el => {
+      const val = el.value.trim(); let bad = !val;
+      if (el.name === 'tel') { const n = val.replace(/[^\d+]/g, '').replace(/^\+?212/, '0'); bad = !/^0[5-7]\d{8}$/.test(n) }
+      if (el.name === 'name') bad = val.length < 3;
+      if (el.name === 'note') bad = false;
+      el.closest('.co-f').classList.toggle('bad', bad); return !bad;
+    };
+    $$('input,textarea', f).forEach(el => el.addEventListener('blur', () => { if (el.value) check(el) }));
+    f.onsubmit = e => {
+      e.preventDefault();
+      const ok = $$('input,textarea', f).map(check).every(Boolean);
+      if (!ok) { const first = f.querySelector('.bad input,.bad textarea'); first && first.focus(); return }
+      const c = Object.fromEntries(new FormData(f)); Object.keys(c).forEach(k => c[k] = String(c[k]).trim());
+      try { localStorage.setItem(CO_KEY, JSON.stringify({ name: c.name, tel: c.tel, city: c.city, addr: c.addr })) } catch (e) {}
+      const order = M.submitOrder({ customer: c, items: bag.map(x => ({ id: x.id, name: P[x.id].n, size: x.size, price: P[x.id].p })), total: tot, payment: 'cod' });
+      bag.length = 0; saveBag();
+      M.openDrawer(`<div class="co-done"><span class="co-tick">${ic('i-check')}</span>
+        <h3 class="display" id="drH">Merci, ${esc(c.name.split(' ')[0])}.</h3>
+        <p class="desc">Votre commande <b class="num">${order.ref}</b> est bien reçue. On vous appelle au <span class="num">${esc(c.tel)}</span> pour confirmer la livraison à ${esc(c.city)}.</p>
+        <div class="co-sum"><span>À payer à la livraison</span><span class="num">${fmt(tot)}</span></div>
+        <ul class="bag-list">${order.items.map(x => `<li><img src="${P[x.id].img}" alt=""><div><div>${x.name}</div><div style="opacity:.6;font-size:14px">Taille ${x.size} · <span class="num">${fmt(x.price)}</span></div></div><span></span></li>`).join('')}</ul></div>`,
+        '<button class="btn" type="button" id="coEnd">Continuer</button>', 'Commande confirmée');
+      $('#coEnd').onclick = M.closeDrawer;
+    };
+  };
+  /* where an order lands. For now it stays on this device; the shop's order inbox plugs in here later. */
+  M.submitOrder = o => {
+    const ref = 'MB-' + Date.now().toString(36).slice(-5).toUpperCase();
+    const order = { ref, at: new Date().toISOString(), status: 'nouvelle', ...o };
+    try { const all = JSON.parse(localStorage.getItem('mabsOrders') || '[]'); all.push(order); localStorage.setItem('mabsOrders', JSON.stringify(all)) } catch (e) {}
+    return order;
   };
   $('#bagBtn').onclick = M.openBag;
 

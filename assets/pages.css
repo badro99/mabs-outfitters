@@ -5,7 +5,6 @@
 .col-body{position:relative;margin-bottom:10vh}
 .filter-bar{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;gap:18px;padding:10px var(--gut) 30px;max-width:1440px;margin:0 auto;pointer-events:none}
 .filter-bar>*{pointer-events:auto}
-.filter-bar .count{font-size:13px;letter-spacing:.06em;padding:10px 16px;border-radius:999px;background:rgba(227,207,179,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap}
 .filters{position:relative;display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:rgba(227,207,179,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px var(--line),0 12px 30px -16px rgba(46,38,32,.45)}
 .filters button{position:relative;z-index:1;height:42px;padding:0 20px;border-radius:999px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;transition:color .4s;white-space:nowrap}
 .filters button[aria-pressed=true]{color:var(--ivory)}
@@ -17,13 +16,14 @@
 .arcade .card.mid{transform:translateY(80px)}
 .arcade .card .meta b{font-size:22px}
 .arcade .ed{grid-column:1/-1;position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:clamp(28px,5vw,80px);align-items:center;margin:40px 0 20px}
-.arcade .ed .ar{aspect-ratio:4/3;border-radius:4px;overflow:hidden;position:relative;box-shadow:0 40px 90px -50px rgba(46,38,32,.6)}
-.arcade .ed .ar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:scale 1.4s var(--ease)}
+.arcade .ed .ar{aspect-ratio:4/3.4;position:relative;display:block}
+/* just the mannequin, standing on the page's own wall */
+.arcade .ed .ar img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 30px 26px rgba(46,38,32,.3));transition:scale 1.4s var(--ease)}
 .arcade .ed .ar:hover img{scale:1.03}
 .arcade .ed h2{font-size:clamp(40px,4.6vw,76px);margin:14px 0 18px}
 .arcade .ed p{max-width:34ch;margin-bottom:26px}
 .arcade .hide{display:none}
-@media (max-width:900px){.arcade{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 14px}.arcade .card.mid{transform:none}.arcade .ed{grid-template-columns:1fr;margin:10px 0}.arcade .ed .ar{aspect-ratio:4/5}.arcade .card .meta{flex-direction:column;gap:2px}.arcade .card .meta b{font-size:18px}}
+@media (max-width:900px){.arcade{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 14px}.arcade .card.mid{transform:none}.arcade .ed{grid-template-columns:1fr;margin:10px 0}.arcade .ed .ar{aspect-ratio:3/4}.arcade .card .meta{flex-direction:column;gap:2px}.arcade .card .meta b{font-size:18px}}
 
 /* ── la boutique page ──────────────────────────────────── */
 .b-hero{position:relative;padding:130px var(--gut) 0;max-width:1440px;margin:0 auto}
@@ -36,38 +36,6 @@
 .b-door::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(46,38,32,.18),inset 0 26px 36px -24px rgba(30,25,21,.55);pointer-events:none}
 .b-door img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;will-change:transform}
 @media (prefers-reduced-motion:reduce){.b-door{clip-path:none;transition:none}}
-
-.craft{position:relative;padding:12vh var(--gut) 8vh;max-width:1440px;margin:0 auto}
-.craft-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,7vw,120px)}
-.craft-steps{display:flex;flex-direction:column;padding-bottom:20vh}
-.craft-intro{min-height:60vh;display:flex;flex-direction:column;justify-content:center}
-.craft-intro h2{font-size:clamp(46px,5.6vw,96px);margin:14px 0 20px;max-width:11ch}
-.craft-intro p{max-width:36ch;color:var(--ink-2)}
-.craft-step{min-height:72vh;display:flex;flex-direction:column;justify-content:center;max-width:34ch;opacity:.38;transition:opacity .6s ease}
-.craft-step.on{opacity:1}
-.craft-step .n{font-family:var(--serif);font-weight:400;font-size:clamp(70px,8vw,130px);line-height:1;color:var(--camel)}
-.craft-step h3{font-size:clamp(34px,3.4vw,54px);margin:10px 0 16px}
-.craft-pin{position:sticky;top:max(110px,14vh);height:72vh;border-radius:50% 50% 4px 4px/36% 36% 4px 4px;overflow:hidden;box-shadow:0 40px 90px -50px rgba(46,38,32,.6);background:#cdbda6}
-.craft-pin{-webkit-user-select:none;user-select:none}
-.craft-pin img{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease,scale 1.6s var(--ease);scale:1.06}
-.craft-pin img.on{opacity:1;scale:1}
-/* step 02: rub the matte lime away */
-.craft-pin .matte{position:absolute;inset:0;width:100%;height:100%;z-index:2;opacity:0;pointer-events:none;transition:opacity .8s ease;touch-action:pan-y;cursor:grab}
-.craft-pin.polish .matte{opacity:1;pointer-events:auto}
-.craft-pin.shine .matte{opacity:0!important;pointer-events:none;transition:opacity 1.6s ease .5s}
-.craft-pin .matte-hint{position:absolute;z-index:3;left:50%;bottom:9%;translate:-50% 0;padding:9px 14px;border-radius:999px;background:rgba(227,207,179,.88);backdrop-filter:blur(8px);opacity:0;transition:opacity .5s ease;pointer-events:none;white-space:nowrap}
-.craft-pin.polish:not(.shine) .matte-hint:not(.gone){opacity:1}
-.craft-pin .sheen{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,243,214,.55) 50%,transparent 65%);translate:-120% 0}
-.craft-pin.shine .sheen{transition:translate 1.6s cubic-bezier(.62,0,.18,1);translate:120% 0}
-@media (max-width:860px){
-  .craft{padding-top:8vh}
-  .craft-grid{grid-template-columns:1fr;gap:0}
-  .craft-pin{order:-1;position:sticky;top:76px;height:38svh;z-index:1;border-radius:50% 50% 4px 4px/30% 30% 4px 4px}
-  .craft-steps{padding-bottom:10vh}
-  .craft-intro{min-height:auto;padding:5vh 0 2vh}
-  .craft-step{min-height:52svh;max-width:none;padding:20px 18px;margin:0 -18px;border-radius:6px;background:linear-gradient(rgba(215,198,175,0),rgba(215,198,175,.78) 18%,rgba(215,198,175,.78) 82%,rgba(215,198,175,0));opacity:.45}
-}
-
 
 .find{padding:10vh var(--gut) 4vh;max-width:1440px;margin:0 auto;color:var(--ivory)}
 .find h2{font-size:clamp(80px,16vw,260px);line-height:.85;letter-spacing:-.04em}
@@ -83,4 +51,3 @@
 .find-grid a>span:last-child{position:relative}
 @media (max-width:1180px){.find-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){.find-grid{grid-template-columns:1fr}.find-grid a{min-height:200px;border-radius:40% 40% 4px 4px/24% 24% 4px 4px}}
-.craft:has(.craft-pin.polish) .craft-steps{-webkit-user-select:none;user-select:none}

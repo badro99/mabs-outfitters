@@ -137,6 +137,25 @@ section{position:relative}
 .bag-list img{width:64px;height:80px;object-fit:cover;border-radius:32px 32px 3px 3px}
 .bag-list .rm{opacity:.55;font-size:13px;text-decoration:underline;text-underline-offset:3px}
 .bag-total{display:flex;justify-content:space-between;font-size:18px;margin-bottom:6px}
+/* cash on delivery */
+.cod-note{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2);margin:0 0 4px}
+.cod-note .ic{width:18px;height:18px;flex:none}
+.co{display:grid;gap:14px}
+.co-f{display:grid;gap:6px}
+.co-f>span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.co-f>span i{text-transform:none;letter-spacing:0;opacity:.7;margin-left:4px}
+.co-f input,.co-f textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:rgba(239,226,207,.55);border:1px solid var(--line);border-radius:6px;padding:12px 14px;resize:vertical;transition:border-color .3s ease,background .3s ease}
+.co-f input::placeholder,.co-f textarea::placeholder{color:rgba(46,38,32,.4)}
+.co-f input:focus,.co-f textarea:focus{outline:none;border-color:var(--camel);background:var(--ivory)}
+.co-f.bad input,.co-f.bad textarea{border-color:#9b4a2c}
+.co-f.bad>span{color:#9b4a2c}
+.co-sum{display:flex;justify-content:space-between;font-size:17px;padding:16px 0;margin-top:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.co-back{font-size:13px;opacity:.6;text-decoration:underline;text-underline-offset:3px;justify-self:center;padding:4px}
+.co-done{padding-top:10px}
+.co-done h3{margin:16px 0 10px}
+.co-done .co-sum{margin:8px 0 6px}
+.co-tick{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--olive);color:var(--ivory)}
+.co-tick .ic{width:28px;height:28px}
 .toast{position:fixed;left:50%;bottom:26px;z-index:80;translate:-50% 0;background:var(--ink);color:var(--ivory);padding:13px 20px;border-radius:999px;font-size:14px;
   opacity:0;transform:translateY(16px);transition:opacity .4s ease,transform .5s var(--spring);pointer-events:none;max-width:calc(100% - 32px);text-align:center}
 .toast.on{opacity:1;transform:none}

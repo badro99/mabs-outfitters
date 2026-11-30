@@ -7,8 +7,10 @@
   $('#vitList').innerHTML = M.VIT.map(id => `<li><a href="${M.url(id)}" data-piece="${id}"><span class="serif" style="font-size:20px">${P[id].n}</span><span class="num">${fmt(P[id].p)}</span></a></li>`).join('');
   $$('.hot').forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-expanded', 'true'); M.quickView(b.dataset.q) }));
   $('#lookAll').onclick = () => M.openLook(M.VIT, 'La vitrine, en entier');
+  const LOOKS = [['Olive, pois et denim.', ['trench-olive', 'pois', 'jean']], ['Crème et daim chocolat.', ['maille', 'jupe']]];
+  $('#lkLooks').innerHTML = LOOKS.map(([t, ids]) => `<div class="lk"><h3 class="serif">${t}</h3><ol>${ids.map(id => `<li><a href="${M.url(id)}" data-piece="${id}"><span>${P[id].n}</span><span class="num">${fmt(P[id].p)}</span></a></li>`).join('')}</ol>
+    <div class="lk-foot"><span class="num">${fmt(ids.reduce((s, id) => s + P[id].p, 0))}</span><button class="btn ghost" type="button" data-look="${ids}">Toute la tenue</button></div></div>`).join('');
   $$('[data-look]').forEach(b => b.onclick = () => M.openLook(b.dataset.look.split(','), 'Le look de la semaine'));
-  $('#edPieces').innerHTML = ['trench-camel', 'polo', 'jean'].map(id => `<a href="${M.url(id)}" data-piece="${id}"><img src="${P[id].img}" alt="">${P[id].n}</a>`).join('');
 
   /* rail */
   const rail = $('#rail');
@@ -27,7 +29,7 @@
   rail.addEventListener('scroll', railBar, { passive: true }); addEventListener('resize', railBar); railBar();
 
   /* scroll choreography, in rAF */
-  const hero = $('#hero'), stage = $('#heroStage'), cap = $('#heroCap'), edImg = $('#edImg');
+  const hero = $('#hero'), stage = $('#heroStage'), cap = $('#heroCap');
   /* hero layout. Desktop photo (cabines-v2, 1836 x 1024): the side cabins' outer edges at x 246 and 1590, the middle crown at y 352,
      her shoes end at y 975. Phone photo (cabine-solo, 1122 x 1402): one arch, outer edges x 262 and 830, crown y 205, shoes end y 1312.
      Desktop: the side cabins meet the screen edges when her full height and the sign fit; on a short wide window the cabins come in
@@ -51,7 +53,6 @@
   const frame = () => {
     queued = false;
     const vh = innerHeight;
-    const er = edImg.parentElement.getBoundingClientRect(); if (er.bottom > 0 && er.top < vh) edImg.style.transform = `translateY(${(er.top / vh - .5) * -8}%)`;
   };
   const req = () => { if (!queued) { queued = true; requestAnimationFrame(frame) } };
   addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); frame();
