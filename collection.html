@@ -9,14 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css?v=13">
-<link rel="stylesheet" href="assets/pages.css?v=13">
+<link rel="stylesheet" href="assets/base.css?v=15">
+<link rel="stylesheet" href="assets/pages.css?v=15">
 </head>
 <body data-page="collection">
 <main id="top">
   <header class="col-head">
     <div><span class="eyebrow tick">Automne · hiver</span><h1 class="display" style="margin-top:14px">Collection</h1></div>
-    <p class="lede">Six pièces cette saison, en petites quantités. Toutes à essayer en cabine, à Tanger.</p>
+    <p class="lede">Six pièces cette saison, en petites quantités. Toutes en boutique, à Tanger.</p>
   </header>
   <div class="col-body">
     <div class="filter-bar"><div class="filters" id="filters" role="group" aria-label="Filtrer"><span class="pill" id="pill"></span></div><p class="count num" id="count" aria-live="polite"></p></div>
@@ -24,14 +24,14 @@
   </div>
   <footer data-shell></footer>
 </main>
-<script src="assets/catalog.js?v=13"></script>
-<script src="assets/shell.js?v=13"></script>
+<script src="assets/catalog.js?v=15"></script>
+<script src="assets/shell.js?v=15"></script>
 <script>
 (() => {
   const M = Mabs, P = M.P, $ = M.$, $$ = M.$$;
   const cats = ['Tout', ...new Set(M.COL.map(id => P[id].cat))];
   const ed = `<article class="ed" data-cat="*">
-      <a class="ar" href="${M.url('trench-olive')}" data-piece="trench-olive"><img src="img/hero-2.jpg" alt="Trench long olive, blouse à pois et jean large" loading="lazy"></a>
+      <a class="ar" href="${M.url('trench-olive')}" data-piece="trench-olive"><img src="img/hero-2.jpg?v=2" alt="Trench long olive sur mannequin, blouse à pois et jean large" loading="lazy"></a>
       <div><span class="eyebrow tick">Le look</span><h2 class="display">Olive, pois et denim.</h2><p>Le trench long ouvert sur la blouse à pois, avec le jean large. Trois pièces, une tenue, <span class="num">${M.fmt(P['trench-olive'].p + P.pois.p + P.jean.p)}</span>.</p>
       <button class="btn ghost" type="button" data-look="trench-olive,pois,jean">Toute la tenue</button></div></article>`;
   const cards = M.COL.map(id => M.cardHtml(id).replace('<article class="card ', `<article data-cat="${P[id].cat}" class="card `));

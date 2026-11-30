@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mabs Outfitters · Tanger</title>
-<meta name="description" content="Mabs Outfitters, boutique de prêt-à-porter à Tanger : la vitrine, la collection et la réservation de cabine d'essayage.">
+<meta name="description" content="Mabs Outfitters, boutique de prêt-à-porter à Tanger : la vitrine, la collection et le look de la semaine.">
 <meta name="theme-color" content="#d2b799">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/cabines-v4.jpg" media="(min-width:641px)"><link rel="preload" as="image" href="img/cabine-solo-v3.jpg" media="(max-width:640px)">
-<link rel="stylesheet" href="assets/base.css?v=13">
-<link rel="stylesheet" href="assets/home.css?v=13">
+<link rel="preload" as="image" href="img/cabines-v5.jpg" media="(min-width:641px)"><link rel="preload" as="image" href="img/cabine-solo-v4.jpg" media="(max-width:640px)">
+<link rel="stylesheet" href="assets/base.css?v=15">
+<link rel="stylesheet" href="assets/home.css?v=15">
 </head>
 <body data-page="home">
 
@@ -134,7 +134,7 @@ l-12 25 -253 0 c-183 0 -256 -3 -265 -12z"/></g></g></svg>
     <div class="hero-pin">
       <h1 class="sr" id="hero-h">Mabs Outfitters, le vestiaire de saison à Tanger</h1>
       <div class="hero-stage" id="heroStage">
-        <div class="hero-photo" id="heroPhoto"><picture><source media="(max-width:640px)" srcset="img/cabine-solo-v3.jpg"><img src="img/cabines-v4.jpg" alt="Les cabines d'essayage en arche, murs en tadelakt. Dans celle du milieu, trench olive, blouse à pois et jean droit" fetchpriority="high"></picture></div>
+        <div class="hero-photo" id="heroPhoto"><picture><source media="(max-width:640px)" srcset="img/cabine-solo-v4.jpg"><img src="img/cabines-v5.jpg" alt="Les cabines d'essayage en arche, murs en tadelakt. Dans celle du milieu, trench olive, blouse à pois et jean droit" fetchpriority="high"></picture></div>
         <div class="sign" aria-hidden="true"><svg viewBox="-160 -200 2720 1627">
           <defs>
             <linearGradient id="sgFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b231d"/><stop offset=".45" stop-color="#16120f"/><stop offset="1" stop-color="#0c0a08"/></linearGradient>
@@ -148,7 +148,7 @@ l-12 25 -253 0 c-183 0 -256 -3 -265 -12z"/></g></g></svg>
           <use href="#mk" width="2400" height="1227" fill="url(#sgFace)"/>
         </svg></div>
       </div>
-      <div class="hero-caption" id="heroCap"><span class="eyebrow">Automne · hiver, à Tanger</span><p class="serif">Six pièces cette saison, choisies une à une. Toutes à essayer en cabine.</p></div>
+      <div class="hero-caption" id="heroCap"><span class="eyebrow">Automne · hiver, à Tanger</span><p class="serif">Six pièces cette saison, choisies une à une.</p></div>
     </div>
   </section>
 
@@ -183,43 +183,13 @@ l-12 25 -253 0 c-183 0 -256 -3 -265 -12z"/></g></g></svg>
 
   <section class="editorial" aria-labelledby="ed-h">
     <div class="wrap ed-grid">
-      <div class="ed-img" data-reveal><img id="edImg" src="img/m-trench-camel.jpg" onerror="this.onerror=null;this.src='img/campaign-2.jpg'" alt="Trench court camel, polo rayé et jean brut" loading="lazy"></div>
+      <div class="ed-img" data-reveal><img id="edImg" src="img/m-trench-camel.jpg?v=2" onerror="this.onerror=null;this.src='img/campaign-2.jpg'" alt="Trench court camel, polo rayé et jean brut" loading="lazy"></div>
       <div class="ed-txt" data-reveal>
         <span class="eyebrow tick">03 · Le look de la semaine</span>
         <h2 class="display" id="ed-h">Le camel tient tout l'hiver.</h2>
         <p>Trench court, polo rayé marine, jean brut à jambe large. Trois pièces qui se portent ensemble ou séparément, avec ce que vous avez déjà.</p>
         <div class="ed-pieces" id="edPieces"></div>
-        <button class="btn ghost" type="button" data-look="trench-camel,polo,jean">Mettre la tenue de côté</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="cabines" id="cabines" aria-labelledby="cab-h" data-dark>
-    <div class="wrap">
-      <div class="sec-head center" data-reveal><span class="eyebrow tick">04 · En boutique</span><h2 class="display" id="cab-h">Réserver une cabine</h2><p>Choisissez votre cabine et votre heure. On prépare les pièces à votre taille avant que vous arriviez.</p></div>
-      <div class="cab-row" id="cabRow"></div>
-      <div class="book" id="book">
-        <div>
-          <div class="step"><h4><span class="num">01</span>Le jour</h4><div class="chips" id="days"></div></div>
-          <div class="step"><h4><span class="num">02</span>L'heure</h4><div class="chips" id="slots"></div></div>
-          <div class="step"><h4><span class="num">03</span>Les pièces mises de côté</h4><div class="setaside" id="aside"></div></div>
-        </div>
-        <div>
-          <div class="recap" id="recap">
-            <span class="eyebrow">Votre essayage</span>
-            <dl><dt>Cabine</dt><dd id="rC">Au choix</dd><dt>Quand</dt><dd id="rW">À choisir</dd><dt>Pièces</dt><dd id="rP" class="num">0</dd></dl>
-            <label class="field"><span>Prénom</span><input id="fName" autocomplete="given-name" required></label>
-            <label class="field"><span>WhatsApp</span><input id="fTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 00 00 00 00"></label>
-            <button class="btn glow" type="button" id="confirm" disabled style="width:100%;margin-top:12px">Réserver la cabine</button>
-            <p class="missing" id="missing"></p>
-          </div>
-          <div class="done" id="done" role="status">
-            <svg class="ic" style="width:40px;height:40px;color:var(--glow)"><use href="#i-check"/></svg>
-            <h3 class="display" id="doneH">À samedi.</h3>
-            <p id="doneP"></p>
-            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px"><a class="btn glow" id="doneWa" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>Envoyer sur WhatsApp</a><button class="btn ghost" type="button" id="again">Changer l'horaire</button></div>
-          </div>
-        </div>
+        <button class="btn ghost" type="button" data-look="trench-camel,polo,jean">Voir la tenue</button>
       </div>
     </div>
   </section>
@@ -227,8 +197,8 @@ l-12 25 -253 0 c-183 0 -256 -3 -265 -12z"/></g></g></svg>
   <footer data-shell></footer>
 </main>
 
-<script src="assets/catalog.js?v=13"></script>
-<script src="assets/shell.js?v=13"></script>
-<script src="assets/home.js?v=13"></script>
+<script src="assets/catalog.js?v=15"></script>
+<script src="assets/shell.js?v=15"></script>
+<script src="assets/home.js?v=15"></script>
 </body>
 </html>

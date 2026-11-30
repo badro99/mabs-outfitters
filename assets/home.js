@@ -1,4 +1,4 @@
-/* Mabs · homepage: doorway hero, vitrine, rail, look, cabins + booking, intro. */
+/* Mabs · homepage: doorway hero, vitrine, rail, look, intro. */
 (() => {
   const M = Mabs, P = M.P, fmt = M.fmt, $ = M.$, $$ = M.$$, RM = M.RM, clamp = M.clamp;
   const ease = t => 1 - Math.pow(1 - t, 3);
@@ -25,54 +25,6 @@
   $('#railR').onclick = () => rail.scrollBy({ left: step(), behavior: RM ? 'auto' : 'smooth' });
   const railBar = () => { const m = rail.scrollWidth - rail.clientWidth, v = rail.clientWidth / rail.scrollWidth; $('#railBar').style.transform = `translateX(${m ? rail.scrollLeft / m * (1 - v) / v * 100 : 0}%) scaleX(${v})` };
   rail.addEventListener('scroll', railBar, { passive: true }); addEventListener('resize', railBar); railBar();
-
-  /* cabins: pleated curtains, closed until chosen */
-  const pleats = n => Array.from({ length: n }, () => '<i></i>').join('');
-  $('#cabRow').innerHTML = ['I', 'II', 'III'].map((r, i) => `<div class="cab-wrap"><button class="cab" type="button" data-c="${i + 1}" aria-pressed="false" aria-label="Cabine ${r}"><i class="room"></i><i class="leak"></i><i class="strip a"></i><i class="strip b"></i><i class="pouf"></i><span class="curt l">${pleats(9)}</span><span class="curt r">${pleats(9)}</span></button><span class="lab eyebrow">Cabine ${r}</span></div>`).join('');
-  const cabs = $$('.cab[data-c]');
-  const booking = { c: null, day: null, slot: null };
-  const pickCab = c => { booking.c = c.dataset.c; cabs.forEach(o => { const on = o === c; o.setAttribute('aria-pressed', on); o.classList.toggle('open', on) }); $('#rC').textContent = 'Cabine ' + ['I', 'II', 'III'][c.dataset.c - 1]; check() };
-  cabs.forEach(c => c.onclick = () => pickCab(c));
-
-  const days = [], now = new Date();
-  for (let i = 0; i < 6; i++) { const d = new Date(now); d.setDate(now.getDate() + i); days.push(d) } // open every day
-  const dl = new Intl.DateTimeFormat('fr-FR', { weekday: 'short' }), dn = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' }), dfull = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }), dw = new Intl.DateTimeFormat('fr-FR', { weekday: 'long' });
-  $('#days').innerHTML = days.map((d, i) => `<button class="chip" type="button" aria-pressed="false" data-d="${i}">${i ? dl.format(d).replace('.', '') : 'auj.'}<small>${dn.format(d).replace('.', '')}</small></button>`).join('');
-  const slots = () => {
-    const out = [], from = booking.day === 0 ? now.getHours() * 60 + now.getMinutes() + 60 : 0; for (let m = 11 * 60 + 30; m <= 23 * 60 + 30; m += 60) if (m >= from) out.push(String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'));
-    if (!out.length) { $('#slots').innerHTML = '<p class="empty" style="opacity:.55;font-size:14px">Plus de créneau aujourd\'hui, choisissez demain.</p>'; return }
-    $('#slots').innerHTML = out.map(h => `<button class="chip num" type="button" aria-pressed="false">${h}</button>`).join('');
-    $$('#slots .chip').forEach(b => b.onclick = () => { $$('#slots .chip').forEach(o => o.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); booking.slot = b.textContent; when(); check() });
-  };
-  $('#slots').innerHTML = '<p class="empty" style="opacity:.55;font-size:14px">Choisissez d\'abord un jour.</p>';
-  $$('#days .chip').forEach(b => b.onclick = () => { $$('#days .chip').forEach(o => o.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); booking.day = +b.dataset.d; booking.slot = null; slots(); when(); check() });
-  const when = () => { const d = days[booking.day]; $('#rW').textContent = d ? dfull.format(d) + (booking.slot ? ' à ' + booking.slot.replace(':', 'h') : '') : 'À choisir' };
-  ['#fName', '#fTel'].forEach(s => $(s).addEventListener('input', check));
-  function check() {
-    const miss = [];
-    if (booking.day == null) miss.push('le jour'); else if (!booking.slot) miss.push('l’heure');
-    if ($('#fName').value.trim().length < 2) miss.push('votre prénom');
-    if ($('#fTel').value.replace(/\D/g, '').length < 9) miss.push('votre numéro');
-    $('#confirm').disabled = miss.length > 0;
-    $('#missing').textContent = miss.length ? 'Il manque ' + miss.join(', ').replace(/, ([^,]*)$/, ' et $1') + '.' : '';
-  }
-  check();
-  $('#confirm').onclick = () => {
-    const d = days[booking.day];
-    if (!booking.c) pickCab(cabs[(booking.day + 1) % 3]);
-    const c = booking.c, roman = ['I', 'II', 'III'][c - 1], bag = M.bag;
-    $('#doneH').textContent = 'À ' + dw.format(d) + ', ' + $('#fName').value.trim().split(' ')[0] + '.';
-    const quand = `${dfull.format(d)} à ${booking.slot.replace(':', 'h')}`;
-    $('#doneP').textContent = `Cabine ${roman}, ${quand}. ` + (bag.length ? (bag.length > 1 ? `${bag.length} pièces vous attendent` : 'Une pièce vous attend') + ' à votre taille. ' : '') + 'Envoyez la demande à la boutique sur WhatsApp, elle vous confirme le créneau.';
-    $('#doneWa').href = M.wa(`Bonjour Mabs, je voudrais réserver une cabine ${quand} (cabine ${roman}).` + (bag.length ? '\nÀ préparer : ' + bag.map(x => P[x.id].n + ' (' + x.size + ')').join(', ') + '.' : '') + '\n' + $('#fName').value.trim());
-    $('#recap').style.display = 'none'; $('#done').classList.add('on');
-  };
-  $('#again').onclick = () => { $('#done').classList.remove('on'); $('#recap').style.display = '' };
-  M.onBag(bag => {
-    $('#aside').innerHTML = bag.length ? bag.map(x => `<span class="pc"><img src="${P[x.id].img}" alt="">${P[x.id].n} · ${x.size}</span>`).join('') : '<p class="empty">Rien pour l\'instant. Ajoutez des pièces au panier, on les prépare dans votre cabine.</p>';
-    $('#rP').textContent = bag.length ? bag.length + (bag.length > 1 ? ' pièces' : ' pièce') : '0';
-  });
-
 
   /* scroll choreography, in rAF */
   const hero = $('#hero'), stage = $('#heroStage'), cap = $('#heroCap'), edImg = $('#edImg');

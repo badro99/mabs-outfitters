@@ -18,7 +18,7 @@ window.Mabs = window.Mabs || {};
 
   /* header + phone menu */
   const page = document.body.dataset.page || '';
-  const NAV = [['index.html#vitrine', 'La vitrine', 'vitrine'], ['collection.html', 'Collection', 'collection'], ['index.html#cabines', 'Cabines', 'cabines'], ['boutique.html', 'La boutique', 'boutique']];
+  const NAV = [['index.html#vitrine', 'La vitrine', 'vitrine'], ['collection.html', 'Collection', 'collection'], ['boutique.html', 'La boutique', 'boutique']];
   const navLinks = cls => NAV.map(([h, t, k]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}${cls ? ` class="${cls}"` : ''}>${t}</a>`).join('');
   document.body.insertAdjacentHTML('afterbegin', `
 <header class="hd" id="hd">
@@ -92,12 +92,12 @@ window.Mabs = window.Mabs || {};
     location.href = M.url(id);
   };
 
-  /* product card (arch on the live wall; hover draws a curtain open onto the model shot) */
+  /* product card: the piece floating in a niche of the wall */
   M.cardHtml = (id, cls = '') => {
     const x = P[id], n = M.stockOf(id);
     return `<article class="card ${cls}" data-id="${id}">
       <div class="ph-wrap"><a class="ph" href="${M.url(id)}" data-piece="${id}" aria-label="${x.n}, ${fmt(x.p)}">
-        <img class="pk" src="${x.cut}" alt="" loading="lazy" draggable="false"><img class="md" src="${x.model}" alt="" loading="lazy" draggable="false" onerror="this.remove()"></a>
+        <img class="pk" src="${x.cut}" alt="" loading="lazy" draggable="false"></a>
         <button class="add" type="button" data-quick="${id}" aria-label="Aperçu rapide, ${x.n}">${ic('i-add')}</button></div>
       <div class="meta"><b>${x.n}</b><span class="num">${fmt(x.p)}</span></div>
       <div class="sub">${x.cat} · ${n <= 2 ? (n === 1 ? 'dernière pièce' : 'plus que 2') : n + ' en boutique'}</div>
@@ -129,7 +129,7 @@ window.Mabs = window.Mabs || {};
       <span class="eyebrow">Taille</span><div class="sizes">${sizesHtml(id)}</div>
       <div class="stock" id="stk">Choisissez une taille pour voir ce qui reste.</div><p class="xch">${ic('i-swap')}Échange sous 3 jours en boutique.</p>
       <a class="more" href="${M.url(id)}">Voir la fiche complète ${ic('i-right')}</a>`;
-    const act = `<button class="btn" type="button" id="dAdd" disabled>Choisir une taille</button><button class="btn ghost" type="button" id="dTry">Essayer en cabine</button>`;
+    const act = `<button class="btn" type="button" id="dAdd" disabled>Choisir une taille</button>`;
     M.openDrawer(html, act, 'La pièce');
     $$('#drBody .sz').forEach(b => b.onclick = () => {
       $$('#drBody .sz').forEach(o => o.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); pick = b.dataset.s;
@@ -137,13 +137,12 @@ window.Mabs = window.Mabs || {};
       const a = $('#dAdd'); a.disabled = false; a.textContent = 'Ajouter au panier · ' + pick;
     });
     $('#dAdd').onclick = () => { M.addBag(id, pick); M.closeDrawer(); M.toast(x.n + ' (' + pick + ') est dans le panier') };
-    $('#dTry').onclick = () => { M.addBag(id, pick || M.firstSize(id)); M.closeDrawer(); M.toast('Mise de côté pour votre essayage'); M.go('#cabines') };
   };
   M.openLook = (ids, label) => {
     const html = `<h3 class="display" id="drH" style="margin-bottom:18px">${label}</h3><ul class="bag-list">${ids.map(id => `<li><img src="${P[id].img}" alt=""><div><div>${P[id].n}</div><div class="num" style="opacity:.6;font-size:14px">${fmt(P[id].p)}</div></div><a class="rm" href="${M.url(id)}">Voir</a></li>`).join('')}</ul>
       <div class="bag-total" style="margin-top:18px"><span>La tenue</span><span class="num">${fmt(ids.reduce((s, id) => s + P[id].p, 0))}</span></div>`;
-    M.openDrawer(html, `<button class="btn" type="button" id="lAdd">Tout mettre de côté en cabine</button>`, 'La tenue');
-    $('#lAdd').onclick = () => { ids.forEach(id => M.addBag(id, M.firstSize(id))); M.closeDrawer(); M.toast('La tenue est mise de côté. Choisissez votre heure.'); M.go('#cabines') };
+    M.openDrawer(html, `<button class="btn" type="button" id="lAdd">Tout ajouter au panier</button>`, 'La tenue');
+    $('#lAdd').onclick = () => { ids.forEach(id => M.addBag(id, M.firstSize(id))); M.closeDrawer(); M.toast('La tenue est dans le panier') };
   };
   M.openBag = () => {
     if (!bag.length) {
@@ -151,10 +150,9 @@ window.Mabs = window.Mabs || {};
     }
     const tot = bag.reduce((s, x) => s + P[x.id].p, 0);
     const html = `<h3 class="display" id="drH" style="margin:4px 0 16px">Panier</h3><ul class="bag-list">${bag.map((x, i) => `<li><img src="${P[x.id].img}" alt=""><div><div>${P[x.id].n}</div><div style="opacity:.6;font-size:14px">Taille ${x.size} · <span class="num">${fmt(P[x.id].p)}</span></div></div><button class="rm" type="button" data-i="${i}">Retirer</button></li>`).join('')}</ul>`;
-    const act = `<div class="bag-total"><span>Total</span><span class="num">${fmt(tot)}</span></div><button class="btn" type="button" id="bTry">Essayer en cabine d'abord</button><a class="btn ghost" id="bPay" target="_blank" rel="noopener">${ic('i-chat')}Commander sur WhatsApp</a>`;
+    const act = `<div class="bag-total"><span>Total</span><span class="num">${fmt(tot)}</span></div><a class="btn" id="bPay" target="_blank" rel="noopener">${ic('i-chat')}Commander sur WhatsApp</a>`;
     M.openDrawer(html, act, 'Panier');
     $$('#drBody .rm').forEach(b => b.onclick = () => { M.removeBag(+b.dataset.i); M.openBag() });
-    $('#bTry').onclick = () => { M.closeDrawer(); M.go('#cabines') };
     $('#bPay').href = M.wa('Bonjour Mabs, je voudrais commander :\n' + bag.map(x => '· ' + P[x.id].n + ', taille ' + x.size).join('\n') + '\nTotal indicatif : ' + fmt(tot));
   };
   $('#bagBtn').onclick = M.openBag;

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>La boutique · Mabs Outfitters</title>
-<meta name="description" content="Mabs Outfitters, boutique de prêt-à-porter femme à Tanger. Des murs en tadelakt, des cabines pour essayer, et une petite sélection chaque saison.">
+<meta name="description" content="Mabs Outfitters, boutique de prêt-à-porter femme à Tanger. Des murs en tadelakt et une petite sélection chaque saison.">
 <meta name="theme-color" content="#d2b799">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css?v=13">
-<link rel="stylesheet" href="assets/pages.css?v=13">
+<link rel="stylesheet" href="assets/base.css?v=15">
+<link rel="stylesheet" href="assets/pages.css?v=15">
 </head>
 <body data-page="boutique">
 <main id="top">
@@ -43,23 +43,6 @@
     </div>
   </section>
 
-  <section class="b-cab" data-dark aria-labelledby="bcab-h">
-    <div class="b-cab-grid">
-      <div class="ar"><img src="img/s-cabine.jpg" alt="Une cabine d'essayage, rideau en lin et lumière chaude" loading="lazy"></div>
-      <div>
-        <span class="eyebrow tick">Les cabines</span>
-        <h2 class="display" id="bcab-h">On essaie avant de décider.</h2>
-        <p>Réservez une cabine en ligne, on prépare vos pièces dans vos tailles. Vous arrivez, tout est accroché, vous prenez le temps qu'il faut.</p>
-        <ul>
-          <li><span class="num">01</span>Choisissez vos pièces sur le site</li>
-          <li><span class="num">02</span>Réservez un créneau, sans payer</li>
-          <li><span class="num">03</span>On vous confirme sur WhatsApp</li>
-        </ul>
-        <a class="btn glow" href="index.html#cabines">Réserver une cabine</a>
-      </div>
-    </div>
-  </section>
-
   <section class="find" id="trouver" data-dark aria-labelledby="find-h">
     <span class="eyebrow tick">Nous trouver</span>
     <h2 class="display" id="find-h">Tanger</h2>
@@ -68,14 +51,14 @@
   </section>
   <footer data-shell></footer>
 </main>
-<script src="assets/catalog.js?v=13"></script>
-<script src="assets/shell.js?v=13"></script>
+<script src="assets/catalog.js?v=15"></script>
+<script src="assets/shell.js?v=15"></script>
 <script>
 (() => {
   const M = Mabs, S = M.SHOP, $ = M.$, $$ = M.$$;
   $('#findGrid').innerHTML = `
     <a href="${S.maps}" target="_blank" rel="noopener"><span class="eyebrow">Adresse</span><b>Rue al Moutanabi</b><span style="opacity:.7;font-size:14px">${S.hours}</span></a>
-    <a href="${M.wa('Bonjour Mabs, j’ai une question sur une pièce.')}" target="_blank" rel="noopener"><span class="eyebrow">WhatsApp</span><b class="num">${S.waTxt}</b><span style="opacity:.7;font-size:14px">Une taille, une question, une cabine</span></a>
+    <a href="${M.wa('Bonjour Mabs, j’ai une question sur une pièce.')}" target="_blank" rel="noopener"><span class="eyebrow">WhatsApp</span><b class="num">${S.waTxt}</b><span style="opacity:.7;font-size:14px">Une taille, une question</span></a>
     <a href="tel:${S.tel}"><span class="eyebrow">Téléphone</span><b class="num">${S.telTxt}</b><span style="opacity:.7;font-size:14px">Appelez la boutique</span></a>
     <a href="https://instagram.com/${S.ig}" target="_blank" rel="noopener"><span class="eyebrow">Instagram</span><b>@${S.ig}</b><span style="opacity:.7;font-size:14px">Les arrivages, en premier</span></a>`;
 
