@@ -25,28 +25,43 @@
 .hero-photo.flush{-webkit-mask-image:none;mask-image:none}
 .hero-photo>img{width:100%;height:100%;display:block}
 .hero-pin::after{content:"";position:absolute;inset:auto 0 0;height:34%;z-index:2;pointer-events:none;background:linear-gradient(transparent,rgba(46,38,32,.42))}
-/* the model stands in the middle cabin: her photo set into the opening, left of the cabin's own curtain (placed in home.js) */
-.model{position:absolute;left:39.853%;top:15.784%;width:16.347%;height:77.565%;overflow:hidden;border-top-left-radius:29% 13%;box-shadow:inset 0 0 0 1px rgba(60,42,28,.12)}
-.model img{width:100%;height:100%;object-fit:cover;object-position:47% 100%;filter:saturate(.95) sepia(.2) brightness(1.04)}
-.model::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(90deg,rgba(70,48,30,.28),transparent 14%,transparent 88%,rgba(70,48,30,.22)),linear-gradient(rgba(70,48,30,.30),transparent 12%)}
-/* the sign: dark bronze letters standing off the wall, lit from behind by warm LEDs that wash the plaster */
-.sign{position:absolute;left:50%;top:0;translate:-50% 0;width:clamp(150px,15vw,250px);z-index:2;color:#3b2f27}
-.sign svg{position:relative;display:block;width:100%;height:auto;fill:currentColor;z-index:1;
-  filter:drop-shadow(0 0 2px rgba(255,246,226,1)) drop-shadow(0 0 9px rgba(255,224,170,1)) drop-shadow(0 0 26px rgba(255,204,136,.85)) drop-shadow(0 0 60px rgba(255,190,120,.55))}
-.sign::before{content:"";position:absolute;left:-40%;right:-40%;top:-30%;bottom:-160%;pointer-events:none;mix-blend-mode:screen;
-  background:radial-gradient(ellipse 52% 34% at 50% 30%,rgba(255,224,176,.85),transparent 70%),radial-gradient(ellipse 46% 52% at 50% 64%,rgba(255,206,140,.5),transparent 72%)}
+/* the sign: dark bronze letters standing off the wall, halo-lit from behind: warm light on the plaster around each letter,
+   a lit top edge, a soft shadow below. Built in the SVG itself (index.html), no stacked CSS glows. */
+.sign{position:absolute;left:50%;top:0;translate:-50% 0;width:clamp(215px,21vw,370px);z-index:2;pointer-events:none}
+.sign svg{display:block;width:100%;height:auto;overflow:visible}
+.sign::before{content:"";position:absolute;left:-30%;right:-30%;top:-10%;bottom:-70%;pointer-events:none;mix-blend-mode:soft-light;
+  background:radial-gradient(ellipse 50% 42% at 50% 42%,rgba(255,236,206,.9),transparent 72%)}
+@media (max-width:640px){.sign{width:clamp(180px,52vw,240px)}}
 @media (prefers-reduced-motion:no-preference){
-  .sign svg,.sign::before{animation:ledOn 1.6s steps(1,end) .6s both}
-  @keyframes ledOn{0%{opacity:.25}12%{opacity:1}18%{opacity:.4}26%{opacity:1}31%{opacity:.6}38%,100%{opacity:1}}
+  .sign .halo,.sign::before{animation:haloOn 1.8s cubic-bezier(.3,0,.2,1) .5s both}
+  @keyframes haloOn{from{opacity:0}to{opacity:1}}
 }
 /* words */
 .hero-caption{position:absolute;left:var(--gut);bottom:9vh;max-width:min(520px,80vw);color:var(--ivory);z-index:3;opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .9s var(--ease)}
 .hero-caption.on{opacity:1;transform:none}
 .hero-caption .serif{font-size:clamp(26px,2.6vw,40px);line-height:1.12;margin-top:12px;text-shadow:0 2px 24px rgba(30,25,21,.35)}
 @media (max-width:640px){.hero{height:140vh}}
-/* the home page has no top bar: the cabins open the page on their own */
-body[data-page=home] .hd{display:none}
+/* the home page has no top bar: only the menu (left) and the bag (right) float over the cabins */
+body[data-page=home] .hd,body[data-page=home] .hd.solid,body[data-page=home].menu-on .hd{background:none;pointer-events:none;padding-top:14px;padding-bottom:14px}
+body[data-page=home] .hd .logo,body[data-page=home] .hd .nav,body[data-page=home] .bag-lab{display:none}
+body[data-page=home] .hd-r{flex:1;flex-direction:row-reverse;justify-content:space-between;pointer-events:none}
+body[data-page=home] .hd-r>*{pointer-events:auto}
+body[data-page=home] .menu-btn{display:block;margin-left:-11px}
+body[data-page=home] .bag-btn{position:relative;width:44px;height:44px;margin-right:-10px;justify-content:center}
+body[data-page=home] .bag-btn .ic{width:23px;height:23px}
+body[data-page=home] .bag-btn .n{position:absolute;right:3px;top:5px;min-width:16px;height:16px;padding:0 4px;border:0;border-radius:8px;background:var(--ink);color:var(--ivory);font-size:10px}
+body[data-page=home] .bag-btn .n:empty,body[data-page=home] .bag-btn[data-n="0"] .n{display:none}
+body.dark[data-page=home] .bag-btn .n{background:var(--ivory);color:var(--ink)}
+/* the menu drops down from the top-left corner: a small ivory card, no blur behind it */
+@media (min-width:641px){
+  body[data-page=home] .mnav{inset:62px auto auto var(--gut);width:300px;padding:26px 30px 24px;justify-content:flex-start;
+    background:var(--ivory);color:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:6px;
+    box-shadow:0 24px 60px -20px rgba(46,38,32,.45),0 0 0 1px rgba(46,38,32,.06);transition:clip-path .55s var(--ease)}
+  body[data-page=home] .mnav nav{gap:2px}
+  body[data-page=home] .mnav nav a{font-size:30px;line-height:1.3}
+  body[data-page=home] .mnav-foot{margin-top:22px;padding-top:18px;border-top:1px solid rgba(46,38,32,.14);font-size:13px;gap:8px}
+  body[data-page=home].menu-on .hd{color:var(--ink)}
+}
 
 
 /* ── manifesto ─────────────────────────────────────────── */

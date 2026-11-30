@@ -85,11 +85,12 @@
   const placeModel = () => {
     const W = stage.clientWidth, H = stage.clientHeight, ph = W <= 640;
     const band = ph ? clamp((H * .19 - 110) / 90) * 90 + 110 : clamp((H * .26 - 120) / 160) * 160 + 120;
-    const sh = sign.offsetWidth * 1227 / 2400, need = sh + 2 * Math.max(26, H * .045);
+    // the sign's SVG has room around the letters for the halo: letters are 2400 of its 2720 units wide, 200 units below its top
+    const lw = sign.offsetWidth * 2400 / 2720, sh = lw * 1227 / 2400, pad = lw * 200 / 2400, need = sh + 2 * Math.max(18, H * .03);
     const k = Math.max(W / 1479, (H - band) / 887), top = Math.max(H - 887 * k, need - 140 * k);
     Object.assign(photo.style, { left: (W - 1774 * k) / 2 + 'px', top: top + 'px', width: 1774 * k + 'px', height: 887 * k + 'px' });
     photo.classList.toggle('flush', top <= 0);
-    sign.style.top = Math.max(12, (top + 140 * k - sh) / 2) + 'px';
+    sign.style.top = Math.max(14, (top + 140 * k - sh) / 2) - pad + 'px';
   };
   addEventListener('resize', placeModel); placeModel();
   let queued = false;

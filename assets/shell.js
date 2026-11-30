@@ -71,10 +71,10 @@ window.Mabs = window.Mabs || {};
   M.bag = bag;
   const subs = [];
   M.onBag = f => { subs.push(f); f(bag) };
-  const saveBag = () => { try { localStorage.setItem('mabsBag', JSON.stringify(bag)) } catch (e) {} $('#bagN').textContent = bag.length; subs.forEach(f => f(bag)) };
+  const saveBag = () => { try { localStorage.setItem('mabsBag', JSON.stringify(bag)) } catch (e) {} $('#bagN').textContent = $('#bagBtn').dataset.n = bag.length; subs.forEach(f => f(bag)) };
   M.addBag = (id, size) => { bag.push({ id, size }); saveBag(); const b = $('#bagBtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump') };
   M.removeBag = i => { bag.splice(i, 1); saveBag() };
-  $('#bagN').textContent = bag.length;
+  $('#bagN').textContent = $('#bagBtn').dataset.n = bag.length;
 
   /* navigation helpers */
   M.go = sel => {

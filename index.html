@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Jost:wght@300..500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/cabines-trio.jpg">
-<link rel="stylesheet" href="assets/base.css?v=3">
-<link rel="stylesheet" href="assets/home.css?v=3">
+<link rel="preload" as="image" href="img/cabines-model.jpg">
+<link rel="stylesheet" href="assets/base.css?v=4">
+<link rel="stylesheet" href="assets/home.css?v=4">
 </head>
 <body data-page="home">
 
@@ -134,9 +134,19 @@ l-12 25 -253 0 c-183 0 -256 -3 -265 -12z"/></g></g></svg>
     <div class="hero-pin">
       <h1 class="sr" id="hero-h">Mabs Outfitters, le vestiaire de saison à Tanger</h1>
       <div class="hero-stage" id="heroStage">
-        <div class="hero-photo" id="heroPhoto"><img src="img/cabines-trio.jpg" alt="Les trois cabines d'essayage en arche, murs en tadelakt, rideaux en lin crème" fetchpriority="high">
-          <div class="model" id="heroModel"><img src="img/hero-2.jpg" alt="Trench olive, blouse à pois et jean large, dans la cabine du milieu"></div></div>
-        <div class="sign" aria-hidden="true"><svg viewBox="0 0 2400 1227"><use href="#mk"/></svg></div>
+        <div class="hero-photo" id="heroPhoto"><img src="img/cabines-model.jpg" alt="Les trois cabines d'essayage en arche, murs en tadelakt ; dans celle du milieu, trench olive, blouse à pois et jean large" fetchpriority="high"></div>
+        <div class="sign" aria-hidden="true"><svg viewBox="-160 -200 2720 1627">
+          <defs>
+            <linearGradient id="sgFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b4535"/><stop offset=".45" stop-color="#3c2d22"/><stop offset="1" stop-color="#2a1f17"/></linearGradient>
+            <filter id="sgWide" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="70"/></filter>
+            <filter id="sgNear" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="13"/></filter>
+            <filter id="sgDrop" x="-5%" y="-10%" width="110%" height="120%"><feGaussianBlur stdDeviation="10"/></filter>
+          </defs>
+          <g class="halo"><use href="#mk" width="2400" height="1227" fill="#ffad55" filter="url(#sgWide)" opacity=".55"/><use href="#mk" width="2400" height="1227" fill="#ffcd86" filter="url(#sgNear)"/><use href="#mk" width="2400" height="1227" fill="#fff0d0" filter="url(#sgNear)" opacity=".75"/></g>
+          <use href="#mk" width="2400" height="1227" y="26" fill="#3a2a1d" filter="url(#sgDrop)" opacity=".28"/>
+          <use href="#mk" width="2400" height="1227" y="-7" fill="#c39a72"/>
+          <use href="#mk" width="2400" height="1227" fill="url(#sgFace)"/>
+        </svg></div>
       </div>
       <div class="hero-caption" id="heroCap"><span class="eyebrow">Automne · hiver, à Tanger</span><p class="serif">Six pièces cette saison, choisies une à une. Toutes à essayer en cabine.</p></div>
     </div>
@@ -221,8 +231,8 @@ l-12 25 -253 0 c-183 0 -256 -3 -265 -12z"/></g></g></svg>
   <footer data-shell></footer>
 </main>
 
-<script src="assets/catalog.js?v=3"></script>
-<script src="assets/shell.js?v=3"></script>
-<script src="assets/home.js?v=3"></script>
+<script src="assets/catalog.js?v=4"></script>
+<script src="assets/shell.js?v=4"></script>
+<script src="assets/home.js?v=4"></script>
 </body>
 </html>
