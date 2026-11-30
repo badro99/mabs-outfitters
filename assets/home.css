@@ -17,13 +17,13 @@
 .hero-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 /* the stage scales as one piece: wall above, photo, sign */
 .hero-stage{position:absolute;inset:0;transform-origin:50% 64%;will-change:transform;
-  background:radial-gradient(ellipse 34% 70% at 50% 100%,rgba(255,226,180,.35),transparent 70%),linear-gradient(90deg,#b4865a,#c99d6d 22%,#d6aa78 50%,#c99d6d 78%,#b4865a)}
+  background:radial-gradient(ellipse 34% 70% at 50% 100%,rgba(255,226,180,.35),transparent 70%),linear-gradient(90deg,#c39868,#d8b085 22%,#e2b682 50%,#d8b085 78%,#c39868)}
 .hero-stage::before{content:"";position:absolute;left:0;right:0;top:0;height:50%;pointer-events:none;opacity:.5;mix-blend-mode:soft-light;
   background:url(../img/tadelakt-sable.jpg) center top/cover no-repeat}
 /* the photo frame is placed by home.js: the outer edges of the side cabins meet the screen edges, room kept above for the sign */
 .hero-photo{position:absolute;-webkit-mask-image:linear-gradient(transparent,#000 7%);mask-image:linear-gradient(transparent,#000 7%)}
 .hero-photo.flush{-webkit-mask-image:none;mask-image:none}
-.hero-photo>img{width:100%;height:100%;display:block}
+.hero-photo picture,.hero-photo img{width:100%;height:100%;display:block}
 .hero-pin::after{content:"";position:absolute;inset:auto 0 0;height:34%;z-index:2;pointer-events:none;background:linear-gradient(transparent,rgba(46,38,32,.42))}
 /* the sign: dark bronze letters standing off the wall, halo-lit from behind: warm light on the plaster around each letter,
    a lit top edge, a soft shadow below. Built in the SVG itself (index.html), no stacked CSS glows. */

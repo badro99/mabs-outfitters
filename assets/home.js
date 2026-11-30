@@ -79,18 +79,23 @@
 
   /* scroll choreography, in rAF */
   const hero = $('#hero'), stage = $('#heroStage'), cap = $('#heroCap'), edImg = $('#edImg');
-  /* hero layout, measured on the 1774 x 887 photo: the side cabins' outer edges (x 148 and 1627) meet the screen edges,
-     the middle cabin's crown sits at y 140; the sign gets the wall above it, the floor is what gives way on a wide screen */
+  /* hero layout. Desktop photo (cabines-v2, 1836 x 1024): the side cabins' outer edges at x 246 and 1590, the middle crown at y 352,
+     her shoes end at y 975. Phone photo (cabine-solo, 1122 x 1402): one arch, outer edges x 262 and 830, crown y 205, shoes end y 1312.
+     Desktop: the side cabins meet the screen edges when her full height and the sign fit; on a short wide window the cabins come in
+     from the edges (never below 80% of that zoom) so her shoes stay in view. Phone: the arch fills ~92% of the width. */
   const photo = $('#heroPhoto'), sign = $('.sign', hero);
   const placeModel = () => {
     const W = stage.clientWidth, H = stage.clientHeight, ph = W <= 640;
-    const band = ph ? clamp((H * .19 - 110) / 90) * 90 + 110 : clamp((H * .26 - 120) / 160) * 160 + 120;
+    const D = ph ? { w: 1122, h: 1402, l: 262, r: 830, crown: 205, feet: 1312 } : { w: 1836, h: 1024, l: 246, r: 1590, crown: 352, feet: 975 };
     // the sign's SVG has room around the letters for the halo: letters are 2400 of its 2720 units wide, 200 units below its top
     const lw = sign.offsetWidth * 2400 / 2720, sh = lw * 1227 / 2400, pad = lw * 200 / 2400, need = sh + 2 * Math.max(18, H * .03);
-    const k = Math.max(W / 1479, (H - band) / 887), top = Math.max(H - 887 * k, need - 140 * k);
-    Object.assign(photo.style, { left: (W - 1774 * k) / 2 + 'px', top: top + 'px', width: 1774 * k + 'px', height: 887 * k + 'px' });
+    const span = D.r - D.l, edgeK = (ph ? W * .92 : W) / span, fitK = (H - need) / (D.feet - D.crown);
+    let k = ph ? Math.min(edgeK, fitK) : Math.max(Math.min(edgeK, fitK), edgeK * .8);
+    k = Math.max(k, W / D.w, H / D.h);
+    const top = Math.max(H - D.h * k, need - D.crown * k); // a positive top fades into the wall gradient above
+    Object.assign(photo.style, { left: W / 2 - (D.l + span / 2) * k + 'px', top: top + 'px', width: D.w * k + 'px', height: D.h * k + 'px' });
     photo.classList.toggle('flush', top <= 0);
-    sign.style.top = Math.max(14, (top + 140 * k - sh) / 2) - pad + 'px';
+    sign.style.top = Math.max(14, (top + D.crown * k - sh) / 2) - pad + 'px';
   };
   addEventListener('resize', placeModel); placeModel();
   let queued = false;
