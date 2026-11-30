@@ -17,7 +17,7 @@
 .hero-pin{position:relative;height:100vh;height:100svh;overflow:hidden}
 /* the wall above the photo, matched to the photo's plaster */
 .hero-stage{position:absolute;inset:0;
-  background:radial-gradient(ellipse 34% 70% at 50% 100%,rgba(255,226,180,.3),transparent 70%),linear-gradient(90deg,#d99c60,#efab65 22%,#f2ae69 50%,#e6a463 78%,#d09457)}
+  background:radial-gradient(ellipse 34% 70% at 50% 100%,rgba(255,236,206,.22),transparent 70%),linear-gradient(90deg,#9a8066,#ae8f71 22%,#b59676 50%,#a88a6d 78%,#8f765c)}
 .hero-stage::before{content:"";position:absolute;left:0;right:0;top:0;height:50%;pointer-events:none;opacity:.5;mix-blend-mode:soft-light;
   background:url(../img/tadelakt-sable.jpg) center top/cover no-repeat}
 /* the photo frame is placed by home.js: the outer edges of the side cabins meet the screen edges, room kept above for the sign */
