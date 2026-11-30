@@ -52,13 +52,6 @@ body[data-page=home] .bag-btn .n{position:absolute;right:3px;top:5px;min-width:1
 body[data-page=home] .bag-btn .n:empty,body[data-page=home] .bag-btn[data-n="0"] .n{display:none}
 body.dark[data-page=home] .bag-btn .n{background:var(--ivory);color:var(--ink)}
 
-/* ── manifesto ─────────────────────────────────────────── */
-.manifesto{padding-top:24vh;padding-bottom:20vh;text-align:center}
-.manifesto p{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.4vw,50px);line-height:1.16;letter-spacing:-.03em;max-width:26ch;margin:0 auto}
-.manifesto p .w{display:inline-block;opacity:.16;transition:opacity .5s ease}
-.manifesto p .w.on{opacity:1}
-.manifesto .eyebrow{margin-bottom:34px;display:inline-flex}
-
 /* ── section heads, varied ─────────────────────────────── */
 .sec-head{display:grid;grid-template-columns:auto 1fr;gap:10px 40px;align-items:end;margin-bottom:54px}
 .sec-head .tick{grid-column:1/-1}
@@ -69,7 +62,7 @@ body.dark[data-page=home] .bag-btn .n{background:var(--ivory);color:var(--ink)}
 @media (max-width:700px){.sec-head{grid-template-columns:1fr}.sec-head p{justify-self:start}}
 
 /* ── la vitrine: a real shop window, not an arch ───────── */
-.vitrine{padding-block:6vh 20vh}
+.vitrine{padding-block:14vh 20vh}
 .vit-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,5vw,80px);align-items:end}
 .vit-frame{position:relative;aspect-ratio:1212/1298;border-radius:3px;overflow:hidden;
   box-shadow:0 0 0 7px #2b2420,0 0 0 8px rgba(255,243,214,.12),0 50px 90px -40px rgba(46,38,32,.7)}
@@ -160,3 +153,5 @@ body.dark[data-page=home] .bag-btn .n{background:var(--ivory);color:var(--ink)}
 .done h3{font-size:clamp(34px,4vw,56px);margin:16px 0 10px}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 @media (max-width:860px){.book{grid-template-columns:1fr}.cab-row{gap:10px}.cab-wrap .lab{font-size:10px;letter-spacing:.2em}}
+/* the menu blurs the page; the hero words step back so they never sit under the menu links */
+body.menu-on .hero-caption{opacity:0}

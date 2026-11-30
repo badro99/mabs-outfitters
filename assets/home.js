@@ -1,4 +1,4 @@
-/* Mabs · homepage: doorway hero, manifesto, vitrine, rail, look, cabins + booking, intro. */
+/* Mabs · homepage: doorway hero, vitrine, rail, look, cabins + booking, intro. */
 (() => {
   const M = Mabs, P = M.P, fmt = M.fmt, $ = M.$, $$ = M.$$, RM = M.RM, clamp = M.clamp;
   const ease = t => 1 - Math.pow(1 - t, 3);
@@ -73,9 +73,6 @@
     $('#rP').textContent = bag.length ? bag.length + (bag.length > 1 ? ' pièces' : ' pièce') : '0';
   });
 
-  /* manifesto words */
-  const mp = $('#manif'); mp.innerHTML = mp.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
-  const mws = $$('.w', mp);
 
   /* scroll choreography, in rAF */
   const hero = $('#hero'), stage = $('#heroStage'), cap = $('#heroCap'), edImg = $('#edImg');
@@ -102,8 +99,6 @@
   const frame = () => {
     queued = false;
     const vh = innerHeight;
-        const mr = mp.getBoundingClientRect(), k = Math.round(clamp((vh * .85 - mr.top) / (mr.height + vh * .35)) * mws.length);
-    mws.forEach((s, i) => s.classList.toggle('on', i < k || RM));
     const er = edImg.parentElement.getBoundingClientRect(); if (er.bottom > 0 && er.top < vh) edImg.style.transform = `translateY(${(er.top / vh - .5) * -8}%)`;
   };
   const req = () => { if (!queued) { queued = true; requestAnimationFrame(frame) } };
