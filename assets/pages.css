@@ -53,7 +53,7 @@
 .craft-intro p{max-width:36ch;color:var(--ink-2)}
 .craft-step{min-height:72vh;display:flex;flex-direction:column;justify-content:center;max-width:34ch;opacity:.38;transition:opacity .6s ease}
 .craft-step.on{opacity:1}
-.craft-step .n{font-family:var(--serif);font-variation-settings:"opsz" 96;font-weight:400;font-size:clamp(70px,8vw,130px);line-height:1;color:var(--camel)}
+.craft-step .n{font-family:var(--serif);font-weight:400;font-size:clamp(70px,8vw,130px);line-height:1;color:var(--camel)}
 .craft-step h3{font-size:clamp(34px,3.4vw,54px);margin:10px 0 16px}
 .craft-pin{position:sticky;top:max(110px,14vh);height:72vh;border-radius:50% 50% 4px 4px/36% 36% 4px 4px;overflow:hidden;box-shadow:0 40px 90px -50px rgba(46,38,32,.6);background:#cdbda6}
 .craft-pin{-webkit-user-select:none;user-select:none}
@@ -97,7 +97,7 @@
 .find-grid a:hover::before,.find-grid a:focus-visible::before{opacity:1;transform:none}
 .find-grid a:hover{box-shadow:inset 0 0 0 1px rgba(255,243,214,.5),0 0 40px -10px rgba(255,236,190,.35)}
 .find-grid .eyebrow{display:block;opacity:.6;margin-bottom:6px;position:relative}
-.find-grid b{font-weight:400;font-family:var(--serif);font-variation-settings:"opsz" 48;font-size:26px;display:block;position:relative}
+.find-grid b{font-weight:400;font-family:var(--serif);font-size:26px;display:block;position:relative}
 .find-grid a>span:last-child{position:relative}
 @media (max-width:1180px){.find-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){.find-grid{grid-template-columns:1fr}.find-grid a{min-height:200px;border-radius:40% 40% 4px 4px/24% 24% 4px 4px}}

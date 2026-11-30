@@ -1,5 +1,5 @@
 /* ── intro ──────────────────────────────────────────────── */
-.intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#cfa271;transition:clip-path 1s var(--ease)}
+.intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#d2b799 url(../img/tadelakt-a.jpg) center/cover;transition:clip-path 1s var(--ease)}
 .intro.out{clip-path:inset(0 0 100% 0)}
 .intro svg{width:min(52vw,340px);height:auto;color:var(--ink);overflow:visible}
 .intro .m path{fill:transparent;stroke:currentColor;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;
@@ -41,7 +41,7 @@
 .hero-caption.on{opacity:1;transform:none}
 .hero-caption .serif{font-size:clamp(26px,2.6vw,40px);line-height:1.12;margin-top:12px;text-shadow:0 2px 24px rgba(30,25,21,.35)}
 /* the home page has no top bar: only the menu (left) and the bag (right) float over the cabins */
-body[data-page=home] .hd,body[data-page=home] .hd.solid,body[data-page=home].menu-on .hd{background:none;pointer-events:none;padding-top:14px;padding-bottom:14px}
+body[data-page=home] .hd,body[data-page=home] .hd.solid,body[data-page=home].menu-on .hd{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none;padding-top:14px;padding-bottom:14px}
 body[data-page=home] .hd .logo,body[data-page=home] .hd .nav,body[data-page=home] .bag-lab{display:none}
 body[data-page=home] .hd-r{flex:1;flex-direction:row-reverse;justify-content:space-between;pointer-events:none}
 body[data-page=home] .hd-r>*{pointer-events:auto}
@@ -54,7 +54,7 @@ body.dark[data-page=home] .bag-btn .n{background:var(--ivory);color:var(--ink)}
 
 /* ── manifesto ─────────────────────────────────────────── */
 .manifesto{padding-top:24vh;padding-bottom:20vh;text-align:center}
-.manifesto p{font-family:var(--serif);font-variation-settings:"opsz" 96;font-weight:280;font-size:clamp(28px,3.9vw,58px);line-height:1.14;letter-spacing:-.018em;max-width:26ch;margin:0 auto}
+.manifesto p{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.4vw,50px);line-height:1.16;letter-spacing:-.03em;max-width:26ch;margin:0 auto}
 .manifesto p .w{display:inline-block;opacity:.16;transition:opacity .5s ease}
 .manifesto p .w.on{opacity:1}
 .manifesto .eyebrow{margin-bottom:34px;display:inline-flex}
@@ -87,7 +87,7 @@ body.dark[data-page=home] .bag-btn .n{background:var(--ivory);color:var(--ink)}
   opacity:0;transform:translateX(-6px);transition:opacity .3s ease,transform .3s var(--ease);pointer-events:none;box-shadow:0 8px 24px -10px rgba(0,0,0,.3)}
 .hot:hover .tip,.hot:focus-visible .tip{opacity:1;transform:none}
 @keyframes ping{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(3.2);opacity:0}}
-.vit-side h3{font-size:clamp(30px,3.4vw,50px);line-height:1.08;margin:0 0 18px;font-weight:280;font-variation-settings:"opsz" 72}
+.vit-side h3{font-size:clamp(30px,3.4vw,50px);line-height:1.08;margin:0 0 18px;font-weight:400;letter-spacing:-.02em}
 .vit-side ol{list-style:none;border-top:1px solid var(--line);margin-top:30px}
 .vit-side li{border-bottom:1px solid var(--line)}
 .vit-side li a{width:100%;display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;transition:padding .4s var(--ease)}
@@ -153,7 +153,7 @@ body.dark[data-page=home] .bag-btn .n{background:var(--ivory);color:var(--ink)}
 .recap{border-radius:4px;padding:26px;background:rgba(244,239,232,.06);box-shadow:inset 0 0 0 1px rgba(244,239,232,.14)}
 .recap dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:18px 0 24px}
 .recap dt{opacity:.55;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding-top:3px}
-.recap dd{font-family:var(--serif);font-variation-settings:"opsz" 24;font-size:19px}
+.recap dd{font-family:var(--serif);font-size:19px}
 .missing{font-size:13px;opacity:.6;margin-top:12px;min-height:20px;text-align:center}
 .done{display:none;text-align:center;padding:30px 10px}
 .done.on{display:block;animation:rise .9s var(--ease)}

@@ -48,7 +48,7 @@
 .crumbs a:hover{text-decoration:underline;text-underline-offset:3px}
 .info h1{font-size:clamp(46px,4.6vw,76px);margin:14px 0 18px}
 .price-row{display:flex;align-items:center;gap:18px;margin-bottom:32px}
-.price-row>.num{font-family:var(--serif);font-size:25px;font-variation-settings:"opsz" 24;letter-spacing:-.01em}
+.price-row>.num{font-family:var(--serif);font-size:25px;letter-spacing:-.01em}
 .swatch{display:inline-flex;align-items:center;gap:8px;font-size:14px;opacity:.8}
 .swatch i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 1px rgba(46,38,32,.25),0 0 0 3px rgba(244,239,232,.6)}
 .info .lede{font-size:17px;max-width:40ch;margin-bottom:32px;color:var(--ink-2)}
@@ -68,7 +68,7 @@
 .perks{list-style:none;display:grid;gap:12px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:8px;font-size:14px}
 .perks li{display:flex;gap:12px;align-items:center}.perks .ic{width:20px;height:20px;opacity:.75}
 details.acc{border-bottom:1px solid var(--line)}
-details.acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:20px 0;cursor:pointer;font-family:var(--serif);font-variation-settings:"opsz" 36;font-size:21px;font-weight:330}
+details.acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:20px 0;cursor:pointer;font-family:var(--serif);font-size:20px;font-weight:400}
 details.acc summary::-webkit-details-marker{display:none}
 details.acc summary .ic{transition:transform .5s var(--spring)}
 details.acc[open] summary .ic{transform:rotate(45deg)}
