@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Collection · Mabs Outfitters</title>
+<meta name="description" content="La collection automne hiver de Mabs Outfitters, à Tanger : trenchs, blouses, denim et cuir, en petites quantités.">
+<meta name="theme-color" content="#d8cdc2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Jost:wght@300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="collection">
+<main id="top">
+  <header class="col-head">
+    <div><span class="eyebrow tick">Automne · hiver</span><h1 class="display" style="margin-top:14px">Collection</h1></div>
+    <p class="lede">Six pièces cette saison, en petites quantités. Toutes à essayer en cabine, à Tanger.</p>
+  </header>
+  <div class="col-body">
+    <div class="filter-bar"><div class="filters" id="filters" role="group" aria-label="Filtrer"><span class="pill" id="pill"></span></div><p class="count num" id="count" aria-live="polite"></p></div>
+    <section class="arcade" id="arcade" aria-label="Pièces"></section>
+  </div>
+  <footer data-shell></footer>
+</main>
+<script src="assets/catalog.js"></script>
+<script src="assets/shell.js"></script>
+<script>
+(() => {
+  const M = Mabs, P = M.P, $ = M.$, $$ = M.$$;
+  const cats = ['Tout', ...new Set(M.COL.map(id => P[id].cat))];
+  const ed = `<article class="ed" data-cat="*">
+      <a class="ar" href="${M.url('trench-olive')}" data-piece="trench-olive"><img src="img/hero-2.jpg" alt="Trench long olive, blouse à pois et jean large" loading="lazy"></a>
+      <div><span class="eyebrow tick">Le look</span><h2 class="display">Olive, pois et denim.</h2><p>Le trench long ouvert sur la blouse à pois, avec le jean large. Trois pièces, une tenue, <span class="num">${M.fmt(P['trench-olive'].p + P.pois.p + P.jean.p)}</span>.</p>
+      <button class="btn ghost" type="button" data-look="trench-olive,pois,jean">Toute la tenue</button></div></article>`;
+  const cards = M.COL.map(id => M.cardHtml(id).replace('<article class="card ', `<article data-cat="${P[id].cat}" class="card `));
+  cards.splice(3, 0, ed);
+  $('#arcade').innerHTML = cards.join('');
+  $$('[data-look]').forEach(b => b.onclick = () => M.openLook(b.dataset.look.split(','), 'Toute la tenue'));
+
+  $('#filters').insertAdjacentHTML('beforeend', cats.map(c => `<button type="button" aria-pressed="false" data-f="${c}">${c}</button>`).join(''));
+  const pill = $('#pill');
+  const movePill = b => { pill.style.width = b.offsetWidth + 'px'; pill.style.transform = `translateX(${b.offsetLeft}px)` };
+  const apply = c => {
+    const b = $(`#filters [data-f="${c}"]`) || $('#filters [data-f="Tout"]'); c = b.dataset.f;
+    $$('#filters button').forEach(o => o.setAttribute('aria-pressed', o === b)); movePill(b);
+    const run = () => {
+      let n = 0;
+      let k = 0;
+      $$('#arcade > *').forEach(el => { const show = c === 'Tout' ? true : el.dataset.cat === c; el.classList.toggle('hide', !show); if (!show) return;
+        if (el.classList.contains('ed')) { k = 0; return } el.classList.toggle('mid', k % 3 === 1); k++; n++ });
+      $('#count').textContent = n + (n > 1 ? ' pièces' : ' pièce');
+    };
+    if (document.startViewTransition && !M.RM) document.startViewTransition(run); else run();
+    history.replaceState(null, '', c === 'Tout' ? location.pathname : '#' + encodeURIComponent(c));
+  };
+  $$('#filters button').forEach(b => b.onclick = () => apply(b.dataset.f));
+  $$('#arcade > *').forEach((el, i) => el.style.viewTransitionName = 'tile' + i);
+  apply(decodeURIComponent(location.hash.slice(1)) || 'Tout');
+  addEventListener('resize', () => movePill($('#filters [aria-pressed=true]')));
+  document.fonts && document.fonts.ready.then(() => movePill($('#filters [aria-pressed=true]')));
+  setTimeout(() => M.wall.sweep(), 300);
+})();
+  /* the filter steps aside while you read down the rail, and comes back as soon as you scroll up */
+  { const fb = document.querySelector('.filter-bar'); let y0 = scrollY;
+    addEventListener('scroll', () => { const y = scrollY, d = y - y0; if (Math.abs(d) < 6) return; fb.classList.toggle('away', d > 0 && y > 400); y0 = y }, { passive: true }) }
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La pièce · Mabs Outfitters</title>
+<meta name="description" content="Une pièce de la collection Mabs Outfitters, à Tanger.">
+<meta name="theme-color" content="#d8cdc2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Jost:wght@300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/product.css">
+</head>
+<body data-page="collection">
+<main id="top">
+  <i class="hush" id="hush" aria-hidden="true"></i>
+  <article class="pdp" id="pdp">
+    <div class="viewer">
+      <div class="thumbs" id="thumbs" aria-label="Photos"></div>
+      <div class="stage" id="stage">
+        <i class="led l"></i><i class="led r"></i><i class="warm"></i><span class="tag" id="tag" aria-hidden="true"><b id="tagT"></b></span><span class="count eyebrow num" id="count"></span><i class="loupe" id="loupe"></i>
+        <div class="gal" id="gal"></div>
+      </div>
+      <div class="dots-nav" id="dots"></div>
+    </div>
+    <div class="info" id="info"></div>
+  </article>
+
+  <section class="try" data-dark aria-labelledby="try-h">
+    <div class="try-grid">
+      <div class="door"><img id="tryImg" src="img/s-cabine.jpg" alt="Une cabine d'essayage en arche, rideau ouvert, bandes lumineuses" loading="lazy"></div>
+      <div class="try-txt">
+        <span class="eyebrow tick">En boutique, à Tanger</span>
+        <h2 class="display" id="try-h">Essayez-la d'abord.</h2>
+        <p id="tryP">Réservez une cabine : la pièce vous attend à votre taille, avec ce qui va avec.</p>
+        <button class="btn glow" type="button" id="tryBtn">Réserver une cabine</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="more-pieces" aria-labelledby="more-h">
+    <div class="wrap sec-head"><h2 class="display" id="more-h">La collection</h2><a class="more" href="collection.html">Tout voir <svg class="ic"><use href="#i-right"/></svg></a></div>
+    <div class="rail" id="rail" aria-label="Autres pièces"></div>
+  </section>
+
+  <footer data-shell></footer>
+</main>
+<div class="bar" id="bar" aria-hidden="true"><b id="barN"></b><span class="num" id="barP"></span><button class="btn" type="button" id="barBtn">Ajouter</button></div>
+
+<script src="assets/catalog.js"></script>
+<script src="assets/shell.js"></script>
+<script src="assets/product.js"></script>
+</body>
+</html>
