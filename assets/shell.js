@@ -123,7 +123,7 @@ window.Mabs = window.Mabs || {};
   M.sizesHtml = sizesHtml;
   M.quickView = id => {
     const x = P[id]; let pick = null;
-    const html = `<a class="dr-img" href="${M.url(id)}"><img src="${x.img}" alt="${x.n}"></a>
+    const html = `<a class="dr-img" href="${M.url(id)}"><img src="${x.cut}" alt="${x.n}"></a>
       <h3 class="display" id="drH">${x.n}</h3><div class="price num">${fmt(x.p)}</div><p class="desc">${x.d}</p>
       <span class="eyebrow">Taille</span><div class="sizes">${sizesHtml(id)}</div>
       <div class="stock" id="stk">Choisissez une taille pour voir ce qui reste.</div><p class="xch">${ic('i-swap')}Échange sous 3 jours en boutique.</p>
