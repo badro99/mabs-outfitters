@@ -36,7 +36,9 @@ window.Mabs = window.Mabs || {};
   const mnav = $('#mnav'), menuBtn = $('#menuBtn');
   const setMenu = on => { mnav.classList.toggle('on', on); menuBtn.setAttribute('aria-expanded', on); mnav.setAttribute('aria-hidden', !on); document.body.classList.toggle('menu-on', on) };
   menuBtn.onclick = () => setMenu(!mnav.classList.contains('on'));
-  $$('a', mnav).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  // a link to the page you are on just closes the menu; any tap outside the links closes it too, and you stay where you were
+  $$('a', mnav).forEach(a => a.addEventListener('click', e => { const here = p => p.replace(/index\.html$/, ''); if (here(a.pathname) === here(location.pathname) && !a.hash && a.target !== '_blank') e.preventDefault(); setMenu(false) }));
+  document.addEventListener('click', e => { if (mnav.classList.contains('on') && !e.target.closest('#mnav a, #menuBtn')) setMenu(false) });
 
   /* footer */
   const ft = $('footer[data-shell]');

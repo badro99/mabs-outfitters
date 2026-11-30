@@ -8,17 +8,17 @@
 
   /* images: mannequin front, macro, mannequin back, the piece floating on the wall */
   const shots = [
-    { src: x.model, alt: x.n + ', sur mannequin, de face' },
+    { src: x.model, alt: x.n + ', sur mannequin, de face', cut: true },
     { src: x.macro, alt: x.n + ', la matière de près' },
-    { src: x.back, alt: x.n + ', sur mannequin, de dos' },
+    { src: x.back, alt: x.n + ', sur mannequin, de dos', cut: true },
     { src: x.cut, alt: x.n + ', la pièce seule', cut: true },
   ];
   const stage = $('#stage');
   let cur = 0;
   const main = document.createElement('img');
-  main.src = shots[0].src; main.alt = shots[0].alt; main.style.viewTransitionName = 'piece';
+  main.src = shots[0].src; main.alt = shots[0].alt; if (shots[0].cut) main.className = 'cutout'; main.style.viewTransitionName = 'piece';
   stage.prepend(main);
-  $('#thumbs').innerHTML = shots.map((s, i) => `<button type="button" aria-label="Photo ${i + 1}" aria-current="${i === 0}"><img src="${s.src}" alt=""></button>`).join('');
+  $('#thumbs').innerHTML = shots.map((s, i) => `<button type="button" aria-label="Photo ${i + 1}" aria-current="${i === 0}"><img src="${s.src}" alt="" class="${s.cut ? 'cutout' : ''}"></button>`).join('');
   const count = () => $('#count').textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(shots.length).padStart(2, '0');
   count();
   const show = i => {
@@ -36,7 +36,7 @@
   addEventListener('keydown', e => { if (e.target.closest('input,textarea')) return; if (e.key === 'ArrowDown' || e.key === 'ArrowRight') show(Math.min(shots.length - 1, cur + 1)); if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') show(Math.max(0, cur - 1)) });
 
   /* arch loupe (2x) */
-  const loupe = $('#loupe'); let loupeSrc = shots[0].src, loupeCut = false;
+  const loupe = $('#loupe'); let loupeSrc = shots[0].src, loupeCut = !!shots[0].cut;
   stage.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
     const r = stage.getBoundingClientRect(), lx = e.clientX - r.left, ly = e.clientY - r.top, z = 2.2;

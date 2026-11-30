@@ -7,7 +7,7 @@ window.Mabs = window.Mabs || {};
   M.fmt = n => n.toLocaleString('fr-FR').replace(/ | /g, ' ') + ' MAD';
   M.url = id => 'produit.html?p=' + id;
 
-  const pic = id => ({ img: 'img/p-' + id + '.jpg?v=2', cut: 'img/c-' + id + '.webp?v=2', model: 'img/m-' + id + '.jpg?v=2', back: 'img/b-' + id + '.jpg?v=2', macro: 'img/x-' + id + '.jpg' });
+  const pic = id => ({ img: 'img/p-' + id + '.jpg?v=2', cut: 'img/c-' + id + '.webp?v=2', model: 'img/mc-' + id + '.webp', back: 'img/bc-' + id + '.webp', macro: 'img/x-' + id + '.jpg' });
   M.P = {
     'trench-olive': { n: 'Trench long olive', p: 1290, cat: 'Manteaux', color: 'Olive', hex: '#5e5a3f', ...pic('trench-olive'),
       sz: ['S', 'M', 'L', 'XL'], out: ['XL'], left: { S: 1, M: 1, L: 0 },
