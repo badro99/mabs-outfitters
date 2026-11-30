@@ -79,6 +79,19 @@
 
   /* scroll choreography, in rAF */
   const hero = $('#hero'), stage = $('#heroStage'), cap = $('#heroCap'), edImg = $('#edImg');
+  /* hero layout, measured on the 1774 x 887 photo: the side cabins' outer edges (x 148 and 1627) meet the screen edges,
+     the middle cabin's crown sits at y 140; the sign gets the wall above it, the floor is what gives way on a wide screen */
+  const photo = $('#heroPhoto'), sign = $('.sign', hero);
+  const placeModel = () => {
+    const W = stage.clientWidth, H = stage.clientHeight, ph = W <= 640;
+    const band = ph ? clamp((H * .19 - 110) / 90) * 90 + 110 : clamp((H * .26 - 120) / 160) * 160 + 120;
+    const sh = sign.offsetWidth * 1227 / 2400, need = sh + 2 * Math.max(26, H * .045);
+    const k = Math.max(W / 1479, (H - band) / 887), top = Math.max(H - 887 * k, need - 140 * k);
+    Object.assign(photo.style, { left: (W - 1774 * k) / 2 + 'px', top: top + 'px', width: 1774 * k + 'px', height: 887 * k + 'px' });
+    photo.classList.toggle('flush', top <= 0);
+    sign.style.top = Math.max(12, (top + 140 * k - sh) / 2) + 'px';
+  };
+  addEventListener('resize', placeModel); placeModel();
   let queued = false;
   const frame = () => {
     queued = false;
