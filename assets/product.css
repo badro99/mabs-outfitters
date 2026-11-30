@@ -5,28 +5,26 @@
 .viewer{position:sticky;top:96px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:22px;height:calc(100vh - 120px);height:calc(100svh - 120px)}
 .thumbs{display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding-bottom:6px}
 /* thumbs: small niches in the same wall */
-.thumbs button{width:76px;aspect-ratio:3/4;border-radius:50% 50% 3px 3px/38% 38% 3px 3px;overflow:hidden;opacity:.62;transition:opacity .4s,box-shadow .5s;position:relative;
-  background:radial-gradient(ellipse 62% 26% at 50% 0%,rgba(255,236,200,.30),transparent 75%),linear-gradient(rgba(46,38,32,.13),rgba(46,38,32,.04) 32%,rgba(46,38,32,.03) 86%,rgba(46,38,32,.09) 86.2%,rgba(46,38,32,.05));box-shadow:inset 0 12px 16px -9px rgba(46,38,32,.55),inset 8px 0 12px -9px rgba(46,38,32,.4),inset -8px 0 12px -9px rgba(46,38,32,.3),0 0 0 1px rgba(255,243,214,.25),0 1.5px 0 0 rgba(255,243,214,.3)}
-.thumbs button img{width:100%;height:100%;object-fit:cover}
-.thumbs button img.cutout{object-fit:contain;padding:12% 8% 4%;filter:drop-shadow(0 5px 5px rgba(46,38,32,.3))}
-.thumbs button[aria-current=true]{opacity:1;box-shadow:inset 0 12px 16px -9px rgba(46,38,32,.55),inset 8px 0 12px -9px rgba(46,38,32,.4),inset -8px 0 12px -9px rgba(46,38,32,.3),0 0 0 1.5px var(--glow),0 0 22px rgba(255,236,190,.6)}
+.thumbs button{width:76px;aspect-ratio:4/5;position:relative;opacity:.55;transition:opacity .4s,filter .5s;background:url(../img/niche-arch.png) center/100% 100% no-repeat}
+.thumbs button img{position:absolute;top:5.9%;right:15%;bottom:11.9%;left:13.3%;width:71.7%;height:82.2%;object-fit:cover;border-radius:50% 50% 0 0/35% 35% 0 0}
+.thumbs button img.cutout{top:8%;right:15%;bottom:10.6%;left:13.3%;height:81.4%;object-fit:contain;object-position:50% 100%;border-radius:0;filter:drop-shadow(0 4px 4px rgba(46,38,32,.3))}
+.thumbs button[aria-current=true]{opacity:1;filter:drop-shadow(0 0 10px rgba(255,236,190,.55))}
 .thumbs button:hover{opacity:1}
-.stage{position:relative;height:100%;max-width:calc((100vh - 120px)*.8);width:100%;justify-self:center;border-radius:999px 999px 4px 4px;overflow:hidden;
-  /* a niche carved into the page's own wall: no backdrop of its own, only the recess's shade, the lip's shadow and a lit rim */
-  background:radial-gradient(ellipse 62% 26% at 50% 0%,rgba(255,236,200,.30),transparent 75%),linear-gradient(rgba(46,38,32,.13),rgba(46,38,32,.04) 32%,rgba(46,38,32,.03) 86%,rgba(46,38,32,.09) 86.2%,rgba(46,38,32,.05));box-shadow:0 0 0 1px rgba(255,243,214,.22),0 2px 0 0 rgba(255,243,214,.28),0 -1px 0 0 rgba(46,38,32,.08);cursor:zoom-in}
-.stage::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;box-shadow:inset 0 30px 40px -20px rgba(46,38,32,.55),inset 20px 0 30px -22px rgba(46,38,32,.42),inset -20px 0 30px -22px rgba(46,38,32,.32),inset 0 -1px 0 rgba(46,38,32,.14)}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.stage img.cutout{object-fit:contain;object-position:50% 100%;padding:7.5% 8% 2.5%;filter:drop-shadow(0 22px 16px rgba(46,38,32,.3)) drop-shadow(0 2px 2px rgba(46,38,32,.18))}
+.stage{position:relative;align-self:end;justify-self:center;width:min(100%,calc((100svh - 120px)*.8));aspect-ratio:4/5;cursor:zoom-in;
+  /* a niche carved into the page's own wall: the png holds only the carving's shadow and light, the real wall shows through */
+  background:url(../img/niche-arch.png) center/100% 100% no-repeat}
+.stage img{position:absolute;top:5.9%;right:15%;bottom:11.9%;left:13.3%;width:71.7%;height:82.2%;object-fit:cover;border-radius:50% 50% 0 0/35% 35% 0 0}
+.stage img.cutout{top:8%;right:15%;bottom:10.6%;left:13.3%;height:81.4%;object-fit:contain;object-position:50% 100%;border-radius:0;filter:drop-shadow(0 22px 16px rgba(46,38,32,.3)) drop-shadow(0 2px 2px rgba(46,38,32,.18))}
 .stage img.incoming{clip-path:inset(0 50% 0 50%);transition:clip-path 1s cubic-bezier(.62,0,.18,1.04)}
 .stage img.incoming.in{clip-path:inset(0 0 0 0)}
 /* the piece lights up: two LED strips draw down, the photo warms, a hang tag swings in */
-.stage .led{position:absolute;top:13%;bottom:0;width:3px;border-radius:3px;background:var(--glow);z-index:3;transform:scaleY(0);transform-origin:50% 0;
+.stage .led{position:absolute;top:30%;bottom:12%;width:3px;border-radius:3px;background:var(--glow);z-index:3;transform:scaleY(0);transform-origin:50% 0;
   box-shadow:0 0 14px 3px rgba(255,236,190,.9),0 0 70px 12px rgba(255,220,160,.35);transition:transform .9s cubic-bezier(.62,0,.18,1)}
-.stage .led.l{left:6%}.stage .led.r{right:6%;transition-delay:.12s}
+.stage .led.l{left:15%}.stage .led.r{right:16.5%;transition-delay:.12s}
 .stage.lit .led{transform:scaleY(1)}
 .stage.flick .led{animation:flick .08s steps(2) 2}
 @keyframes flick{50%{opacity:.25}}
-.stage .warm{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 1.2s ease;
+.stage .warm{position:absolute;top:5.9%;right:15%;bottom:11.9%;left:13.3%;border-radius:50% 50% 0 0/35% 35% 0 0;z-index:2;pointer-events:none;opacity:0;transition:opacity 1.2s ease;
   background:radial-gradient(ellipse 70% 55% at 50% 8%,rgba(255,232,190,.42),transparent 70%),linear-gradient(90deg,rgba(255,226,170,.22),transparent 14%,transparent 86%,rgba(255,226,170,.22));mix-blend-mode:soft-light}
 .stage.lit .warm{opacity:1}
 .stage > img{transition:filter 1.2s ease}
@@ -41,7 +39,7 @@
 .hush{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.2s ease;
   background:radial-gradient(ellipse 34% 60% at var(--hx,33%) var(--hy,55%),transparent 55%,rgba(30,25,21,.16) 100%)}
 .hush.on{opacity:1}
-.stage .count{position:absolute;left:24px;bottom:20px;z-index:4;font-size:12px;letter-spacing:.24em;color:var(--ink-2)}
+.stage .count{position:absolute;left:13.3%;bottom:3.5%;z-index:4;font-size:12px;letter-spacing:.24em;color:var(--ink-2)}
 /* arch loupe */
 .loupe{position:absolute;z-index:4;background-color:var(--sand);width:180px;height:230px;border-radius:90px 90px 6px 6px;pointer-events:none;opacity:0;transition:opacity .25s ease;
   box-shadow:0 0 0 1.5px var(--glow),0 0 30px rgba(255,236,190,.6),0 20px 40px -10px rgba(0,0,0,.4);background-repeat:no-repeat;translate:-50% -50%}
@@ -85,8 +83,8 @@ details.acc .acc-b{padding:0 0 22px;color:var(--ink-2);max-width:44ch}
 .with-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
 .with-total .num{font-family:var(--serif);font-size:22px}
 .with-row a{font-size:13px;line-height:1.35}
-.with-row .ar{aspect-ratio:3/4;border-radius:50% 50% 3px 3px/38% 38% 3px 3px;overflow:hidden;background:radial-gradient(ellipse 62% 26% at 50% 0%,rgba(255,236,200,.30),transparent 75%),linear-gradient(rgba(46,38,32,.13),rgba(46,38,32,.04) 32%,rgba(46,38,32,.03) 86%,rgba(46,38,32,.09) 86.2%,rgba(46,38,32,.05));box-shadow:inset 0 14px 20px -12px rgba(46,38,32,.5),inset 10px 0 16px -12px rgba(46,38,32,.35),inset -10px 0 16px -12px rgba(46,38,32,.28),0 0 0 1px rgba(255,243,214,.22),0 2px 0 0 rgba(255,243,214,.26);margin-bottom:10px;position:relative;transition:box-shadow .5s}
-.with-row .ar img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8%}
+.with-row .ar{aspect-ratio:4/5;background:url(../img/niche-arch.png) center/100% 100% no-repeat;margin-bottom:10px;position:relative;transition:box-shadow .5s}
+.with-row .ar img{position:absolute;top:10%;right:17%;bottom:13%;left:15.5%;width:67.5%;height:77%;object-fit:contain;object-position:50% 100%;padding:0;filter:drop-shadow(0 8px 8px rgba(46,38,32,.25))}
 .with-row a:hover .ar{box-shadow:0 0 0 1.5px var(--glow),0 0 24px rgba(255,236,190,.7)}
 .with-row .pr{opacity:.6}
 .with .btn{margin-top:14px;width:100%;white-space:nowrap}
@@ -110,13 +108,12 @@ details.acc .acc-b{padding:0 0 22px;color:var(--ink-2);max-width:44ch}
   .pdp{grid-template-columns:1fr;padding-top:76px;gap:18px}
   .viewer{position:relative;top:0;height:auto;grid-template-columns:1fr;margin:0 calc(var(--gut)*-1)}
   .thumbs{display:none}
-  .stage{max-width:none;height:auto;aspect-ratio:auto;border-radius:0;background:none;box-shadow:none;cursor:auto;overflow:visible}
+  .stage{width:100%;justify-self:stretch;max-width:none;height:auto;aspect-ratio:auto;background:none;cursor:auto}
   .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:0 var(--gut);scrollbar-width:none}
   .gal::-webkit-scrollbar{display:none}
-  .gal figure{flex:0 0 86%;height:58svh;scroll-snap-align:center;border-radius:999px 999px 4px 4px;overflow:hidden;position:relative;background:radial-gradient(ellipse 62% 26% at 50% 0%,rgba(255,236,200,.30),transparent 75%),linear-gradient(rgba(46,38,32,.13),rgba(46,38,32,.04) 32%,rgba(46,38,32,.03) 86%,rgba(46,38,32,.09) 86.2%,rgba(46,38,32,.05));box-shadow:0 0 0 1px rgba(255,243,214,.22),0 2px 0 0 rgba(255,243,214,.28),0 -1px 0 0 rgba(46,38,32,.08)}
-  .gal figure::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 30px 40px -20px rgba(46,38,32,.55),inset 20px 0 30px -22px rgba(46,38,32,.42),inset -20px 0 30px -22px rgba(46,38,32,.32),inset 0 -1px 0 rgba(46,38,32,.14)}
-  .gal figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .gal figure img.cutout{object-fit:contain;object-position:50% 100%;padding:9% 6% 2%;filter:drop-shadow(0 18px 14px rgba(46,38,32,.3))}
+  .gal figure{flex:0 0 86%;aspect-ratio:4/5;scroll-snap-align:center;position:relative;background:url(../img/niche-arch.png) center/100% 100% no-repeat}
+  .gal figure img{position:absolute;top:5.9%;right:15%;bottom:11.9%;left:13.3%;width:71.7%;height:82.2%;object-fit:cover;border-radius:50% 50% 0 0/35% 35% 0 0}
+  .gal figure img.cutout{top:8%;right:15%;bottom:10.6%;left:13.3%;height:81.4%;object-fit:contain;object-position:50% 100%;border-radius:0;filter:drop-shadow(0 18px 14px rgba(46,38,32,.3))}
   .dots-nav{display:flex;justify-content:center;gap:8px;margin-top:14px}
   .dots-nav i{width:6px;height:6px;border-radius:50%;background:var(--ink);opacity:.2;transition:opacity .3s,width .4s var(--spring)}
   .dots-nav i.on{opacity:.8;width:18px;border-radius:3px}

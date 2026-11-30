@@ -16,7 +16,7 @@
 /* one screen, scrolls away normally: no pin, no zoom, so the photo is always shown at its own sharpness */
 .hero-pin{position:relative;height:100vh;height:100svh;overflow:hidden}
 /* the wall above the photo, matched to the photo's plaster */
-.hero-stage{position:absolute;inset:0;
+.hero-stage{position:absolute;inset:0;-webkit-mask-image:linear-gradient(#000 var(--fs,100%),transparent);mask-image:linear-gradient(#000 var(--fs,100%),transparent);
   background:radial-gradient(ellipse 34% 70% at 50% 100%,rgba(255,236,206,.22),transparent 70%),linear-gradient(90deg,#b88d64,#cda075 22%,#d1a377 50%,#c89b70 78%,#a7835c)}
 .hero-stage::before{content:"";position:absolute;left:0;right:0;top:0;height:50%;pointer-events:none;opacity:.5;mix-blend-mode:soft-light;
   background:url(../img/tadelakt-sable.jpg) center top/cover no-repeat}
@@ -24,7 +24,10 @@
 .hero-photo{position:absolute;-webkit-mask-image:linear-gradient(transparent,#000 7%);mask-image:linear-gradient(transparent,#000 7%)}
 .hero-photo.flush{-webkit-mask-image:none;mask-image:none}
 .hero-photo picture,.hero-photo img{width:100%;height:100%;display:block}
-.hero-pin::after{content:"";position:absolute;inset:auto 0 0;height:34%;z-index:2;pointer-events:none;background:linear-gradient(transparent,rgba(46,38,32,.42))}
+/* the end of the hero: the photo melts into the page wall under a soft blur, no edge */
+.hero-pin::after{content:"";position:absolute;left:0;right:0;top:calc(var(--fs,100%) - 40px);bottom:0;z-index:2;pointer-events:none;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  -webkit-mask-image:linear-gradient(transparent,#000 40%,#000 65%,transparent);mask-image:linear-gradient(transparent,#000 40%,#000 65%,transparent)}
 /* the sign: dark bronze letters standing off the wall, halo-lit from behind: warm light on the plaster around each letter,
    a lit top edge, a soft shadow below. Built in the SVG itself (index.html), no stacked CSS glows. */
 .sign{position:absolute;left:50%;top:0;translate:-50% 0;width:clamp(215px,21vw,370px);z-index:2;pointer-events:none}
@@ -43,8 +46,12 @@
 @media (max-width:640px){.hero-photo .hot{left:var(--sx);top:var(--sy)}.hero-photo .hot.side{display:none}}
 .hero-caption{position:absolute;left:var(--gut);bottom:9vh;max-width:min(520px,80vw);color:var(--ivory);z-index:3;opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .9s var(--ease)}
 .hero-caption.on{opacity:1;transform:none}
+/* a soft dark wash behind the words only, so they read on the photo */
+.hero-caption::before{content:"";position:absolute;inset:-55% -35% -45% -25%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 60% 55% at 40% 55%,rgba(46,38,32,.48),rgba(46,38,32,.22) 55%,transparent 75%);filter:blur(8px)}
 .hero-caption .serif{font-size:clamp(26px,2.6vw,40px);line-height:1.12;margin-top:12px;text-shadow:0 2px 24px rgba(30,25,21,.35)}
 /* the home page has no top bar: only the menu (left) and the bag (right) float over the cabins */
+body[data-page=home] .hd::before{display:none}
 body[data-page=home] .hd,body[data-page=home] .hd.solid,body[data-page=home].menu-on .hd{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none;padding-top:14px;padding-bottom:14px}
 body[data-page=home] .hd .logo,body[data-page=home] .hd .nav,body[data-page=home] .bag-lab{display:none}
 body[data-page=home] .hd-r{flex:1;flex-direction:row-reverse;justify-content:space-between;pointer-events:none}

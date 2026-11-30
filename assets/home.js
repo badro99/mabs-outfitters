@@ -35,18 +35,26 @@
      Desktop: the side cabins meet the screen edges when her full height and the sign fit; on a short wide window the cabins come in
      from the edges (never below 80% of that zoom) so her shoes stay in view. Phone: the arch fills ~92% of the width. */
   const photo = $('#heroPhoto'), sign = $('.sign', hero);
+  /* the photos carry extra floor below the feet (cabines-v7 1536 x 1200, cabine-solo-v6 1122 x 1600): the feet stand at ~88% of the
+     screen, the hero runs on past the fold as far as the photo goes (at most 125% of the screen), and its last stretch melts into the
+     page wall under a soft blur (--fs: where the melt starts). The caption stays on the first screen. */
+  const pin = $('.hero-pin', hero);
   const placeModel = () => {
-    const W = stage.clientWidth, H = stage.clientHeight, ph = W <= 640;
-    const D = ph ? { w: 1122, h: 1402, l: 252, r: 816, crown: 196, feet: 1270 } : { w: 1536, h: 1024, l: 98, r: 1448, crown: 352, feet: 952 };
+    const W = stage.clientWidth, H = innerHeight, ph = W <= 640;
+    const D = ph ? { w: 1122, h: 1600, l: 252, r: 816, crown: 196, feet: 1270 } : { w: 1536, h: 1200, l: 98, r: 1448, crown: 352, feet: 952 };
     // the sign's SVG has room around the letters for the halo: letters are 2400 of its 2720 units wide, 200 units below its top
     const lw = sign.offsetWidth * 2400 / 2720, sh = lw * 1227 / 2400, pad = lw * 200 / 2400, need = sh + 2 * Math.max(18, H * .03);
-    const span = D.r - D.l, edgeK = (ph ? W * .92 : W) / span, fitK = (H - need) / (D.feet - D.crown);
+    const span = D.r - D.l, edgeK = (ph ? W * .92 : W) / span, fitK = (H * .88 - need) / (D.feet - D.crown);
     let k = ph ? Math.min(edgeK, fitK) : Math.max(Math.min(edgeK, fitK), edgeK * .8);
-    k = Math.max(k, W / D.w, H / D.h);
-    const top = Math.max(H - D.h * k, need - D.crown * k); // a positive top fades into the wall gradient above
+    k = Math.max(k, W / D.w);
+    const top = need - D.crown * k; // a positive top fades into the wall gradient above
+    const feetY = top + D.feet * k, pinH = Math.max(H, Math.min(top + D.h * k, H * 1.25));
     Object.assign(photo.style, { left: W / 2 - (D.l + span / 2) * k + 'px', top: top + 'px', width: D.w * k + 'px', height: D.h * k + 'px' });
     photo.classList.toggle('flush', top <= 0);
     sign.style.top = Math.max(14, (top + D.crown * k - sh) / 2) - pad + 'px';
+    pin.style.height = pinH + 'px';
+    pin.style.setProperty('--fs', Math.min(pinH - 90, feetY + 24 * k) + 'px');
+    cap.style.bottom = pinH - H + H * .09 + 'px';
   };
   addEventListener('resize', placeModel); placeModel();
   let queued = false;
