@@ -221,8 +221,9 @@ a.dr-img{display:block}
   background:url(../img/niche-card.png) center/100% 100% no-repeat}
 .card .ph img{top:7%;left:17%;right:auto;bottom:auto;width:64%;height:82%}
 .card .ph .pk{object-fit:contain;object-position:50% 45%;padding:2% 0 1%;filter:drop-shadow(0 16px 14px rgba(46,38,32,.28))}
-.card .ph::after{inset:var(--ni);border-radius:9% 9% 2px 2px/6.5% 6.5% 2px 2px;box-shadow:none;mix-blend-mode:soft-light;
-  background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(255,236,200,.95),rgba(255,236,200,.35) 55%,transparent 85%)}
+/* hover: a soft pool of light on the garment, fully faded before any edge, so no line ever shows */
+.card .ph::after{inset:var(--ni);border-radius:0;box-shadow:none;mix-blend-mode:soft-light;
+  background:radial-gradient(ellipse 46% 40% at 50% 42%,rgba(255,236,200,.85),rgba(255,236,200,.3) 55%,transparent 100%)}
 
 table.guide{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
 table.guide th{font:450 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.6;text-align:left;padding:10px 0}
