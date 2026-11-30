@@ -1,5 +1,5 @@
 :root{
-  --ink:#2e2620; --ink-2:#4a3f36; --plaster:#d8cdc2; --ivory:#f4efe8; --olive:#5e5a3f;
+  --ink:#2e2620; --ink-2:#4a3f36; --plaster:#d8cdc2; --ivory:#efe2cf; --sand:#e3cfb3; --olive:#5e5a3f;
   --camel:#b98e5a; --taupe:#a8927c; --glow:#fff3d6; --line:rgba(46,38,32,.16);
   --serif:"Inter Tight",ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif; --sans:var(--serif);
   --ease:cubic-bezier(.2,.7,.1,1); --spring:cubic-bezier(.34,1.45,.5,1);
@@ -63,7 +63,7 @@ section{position:relative}
 .btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
 .btn.ghost:hover{background:rgba(46,38,32,.06)}
 .btn.glow{background:var(--glow);color:var(--ink)}
-.btn.glow:hover{background:#fff}
+.btn.glow:hover{background:var(--sand)}
 .btn[disabled]{opacity:.35;pointer-events:none}
 /* collection */
 .collection{padding:4vh 0 20vh}
@@ -81,7 +81,7 @@ section{position:relative}
 .card .meta span{white-space:nowrap}
 .card .meta b{font-weight:400;font-family:var(--serif);font-size:19px}
 .card .ph-wrap{position:relative}
-.card .add{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:var(--ivory);display:grid;place-items:center;z-index:2;
+.card .add{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:var(--sand);display:grid;place-items:center;z-index:2;
   transform:scale(.85);opacity:0;transition:opacity .3s ease,transform .4s var(--spring);box-shadow:0 8px 20px -8px rgba(0,0,0,.35)}
 .card:hover .add,.card .add:focus-visible{opacity:1;transform:none}
 @media (hover:none){.card .add{opacity:1;transform:none}}
@@ -98,7 +98,7 @@ section{position:relative}
 .ft{padding:18vh 0 40px;color:var(--ivory)}
 .ft .big{width:min(100%,980px);margin:0 auto 12vh;color:var(--taupe)}
 .ft .big svg{width:100%;height:auto;fill:currentColor}
-.ft-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;border-top:1px solid rgba(244,239,232,.18);padding-top:34px}
+.ft-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;border-top:1px solid rgba(239,226,207,.18);padding-top:34px}
 .ft-grid a{display:inline-flex;gap:10px;align-items:center;padding:6px 0;opacity:.85}
 .ft-grid a:hover{opacity:1}
 .ft-hours{display:block;font-size:13px;opacity:.6;padding-left:32px;margin-bottom:4px}
@@ -109,7 +109,7 @@ section{position:relative}
 /* drawer */
 .scrim{position:fixed;inset:0;z-index:70;background:rgba(30,25,21,.35);opacity:0;pointer-events:none;transition:opacity .5s ease;backdrop-filter:blur(2px)}
 .scrim.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(100%,480px);background:var(--ivory);transform:translateX(100%);transition:transform .7s var(--ease);
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(100%,480px);background:var(--sand);transform:translateX(100%);transition:transform .7s var(--ease);
   display:flex;flex-direction:column;box-shadow:-30px 0 80px -30px rgba(0,0,0,.35)}
 .drawer.on{transform:none}
 .drawer:not(.on){visibility:hidden;box-shadow:none;transition:transform .7s var(--ease),visibility 0s .7s,box-shadow 0s .7s}
@@ -141,7 +141,6 @@ section{position:relative}
 .toast.on{opacity:1;transform:none}
 body.dark .toast{background:var(--glow);color:var(--ink)}
 
-.maquette{position:fixed;right:12px;bottom:12px;z-index:30;font-size:10px;letter-spacing:.22em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(244,239,232,.6);backdrop-filter:blur(8px);color:var(--ink)}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -196,13 +195,14 @@ a.dr-img{display:block}
 
 /* card: each piece hangs in a niche carved into the tadelakt wall (img/niche.jpg).
    The photo's own wall fades into the page wall at its edges; the floating piece and the hover light sit inside the opening. */
-.card .ph{--ni:7% 19% 11% 17%;aspect-ratio:3/4.2;border-radius:0;overflow:visible;box-shadow:none;
+.card .ph{--ni:7% 18% 11% 16%;aspect-ratio:3/4.2;border-radius:0;overflow:visible;box-shadow:none;
   background:url(../img/niche.jpg) center/100% 100% no-repeat;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);
   -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
 .card .ph img{top:7%;left:17%;right:auto;bottom:auto;width:64%;height:82%}
 .card .ph .pk{object-fit:contain;object-position:50% 45%;padding:2% 0 1%;filter:drop-shadow(0 16px 14px rgba(46,38,32,.28))}
-.card .ph::after{inset:var(--ni);border-radius:24% 24% 2px 2px/13% 13% 2px 2px;box-shadow:inset 0 0 0 1.5px var(--glow),inset 0 0 30px rgba(255,243,214,.5)}
+.card .ph::after{inset:var(--ni);border-radius:9% 9% 2px 2px/6.5% 6.5% 2px 2px;box-shadow:none;mix-blend-mode:soft-light;
+  background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(255,236,200,.95),rgba(255,236,200,.35) 55%,transparent 85%)}
 
 table.guide{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
 table.guide th{font:450 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.6;text-align:left;padding:10px 0}
@@ -212,6 +212,6 @@ table.guide td{padding:12px 0;border-top:1px solid var(--line)}
 section[data-dark]>*{transition:opacity .7s ease}
 body:not(.dark) section[data-dark]>*{opacity:.08}
 @media (prefers-reduced-motion:reduce){body:not(.dark) section[data-dark]>*{opacity:1}}
-@media (max-width:900px){.maquette{font-size:9px;padding:4px 8px;right:8px;bottom:8px;opacity:.8}body:has(.pdp) .maquette{bottom:76px}}
+
 @media (max-width:900px){.ft{padding-top:10vh}.card .meta{flex-direction:column;gap:2px}body:has(.pdp) .ft{padding-bottom:110px}}
 .num{white-space:nowrap}

@@ -74,7 +74,7 @@ body.dark[data-page=home] .bag-btn .n{background:var(--ivory);color:var(--ink)}
 .hot::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--ivory);box-shadow:0 2px 10px rgba(0,0,0,.25);transition:transform .4s var(--spring)}
 .hot::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;border:1px solid var(--ivory);animation:ping 2.6s var(--ease) infinite}
 .hot:hover::before,.hot[aria-expanded=true]::before{transform:scale(1.35)}
-.hot .tip{position:absolute;left:30px;top:50%;translate:0 -50%;white-space:nowrap;background:var(--ivory);padding:7px 12px;border-radius:999px;font-size:13px;
+.hot .tip{position:absolute;left:30px;top:50%;translate:0 -50%;white-space:nowrap;background:var(--sand);padding:7px 12px;border-radius:999px;font-size:13px;
   opacity:0;transform:translateX(-6px);transition:opacity .3s ease,transform .3s var(--ease);pointer-events:none;box-shadow:0 8px 24px -10px rgba(0,0,0,.3)}
 .hot:hover .tip,.hot:focus-visible .tip{opacity:1;transform:none}
 @keyframes ping{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(3.2);opacity:0}}

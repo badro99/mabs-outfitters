@@ -3,11 +3,10 @@
 .col-head h1{font-size:clamp(70px,13vw,220px);line-height:.85}
 .col-head .lede{max-width:30ch;font-size:16px;padding-bottom:20px;color:var(--ink-2)}
 .col-body{position:relative;margin-bottom:10vh}
-.filter-bar{position:sticky;top:78px;z-index:20;display:flex;justify-content:center;align-items:center;gap:18px;padding:10px var(--gut) 30px;max-width:1440px;margin:0 auto;pointer-events:none}
+.filter-bar{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;gap:18px;padding:10px var(--gut) 30px;max-width:1440px;margin:0 auto;pointer-events:none}
 .filter-bar>*{pointer-events:auto}
-.filter-bar{transition:transform .5s var(--ease),opacity .4s ease}.filter-bar.away{transform:translateY(-130%);opacity:0}.filter-bar.away>*{pointer-events:none}
-.filter-bar .count{font-size:13px;letter-spacing:.06em;padding:10px 16px;border-radius:999px;background:rgba(244,239,232,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap}
-.filters{position:relative;display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:rgba(244,239,232,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px var(--line),0 12px 30px -16px rgba(46,38,32,.45)}
+.filter-bar .count{font-size:13px;letter-spacing:.06em;padding:10px 16px;border-radius:999px;background:rgba(227,207,179,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap}
+.filters{position:relative;display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:rgba(227,207,179,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px var(--line),0 12px 30px -16px rgba(46,38,32,.45)}
 .filters button{position:relative;z-index:1;height:42px;padding:0 20px;border-radius:999px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;transition:color .4s;white-space:nowrap}
 .filters button[aria-pressed=true]{color:var(--ivory)}
 .filters .pill{position:absolute;z-index:0;top:5px;bottom:5px;left:0;border-radius:999px;background:var(--ink);transition:transform .31s cubic-bezier(.34,1.45,.5,1),width .31s cubic-bezier(.34,1.45,.5,1)}
@@ -17,11 +16,6 @@
 .arcade>*{scroll-margin-top:150px}
 .arcade .card.mid{transform:translateY(80px)}
 .arcade .card .meta b{font-size:22px}
-/* the lit niche: two LED strips draw down inside the arch */
-.arcade .card .ph::before{content:"";position:absolute;z-index:3;top:12%;bottom:11%;left:18%;right:20%;pointer-events:none;
-  background:linear-gradient(var(--glow),var(--glow)) left top/2px 100% no-repeat,linear-gradient(var(--glow),var(--glow)) right top/2px 100% no-repeat;
-  filter:drop-shadow(0 0 6px rgba(255,236,190,.95)) drop-shadow(0 0 18px rgba(255,220,160,.6));transform:scaleY(0);transform-origin:50% 0;transition:transform .55s cubic-bezier(.62,0,.18,1)}
-.arcade .card:hover .ph::before,.arcade .card .ph:focus-visible::before{transform:scaleY(1)}
 .arcade .ed{grid-column:1/-1;position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:clamp(28px,5vw,80px);align-items:center;margin:40px 0 20px}
 .arcade .ed .ar{aspect-ratio:4/3;border-radius:4px;overflow:hidden;position:relative;box-shadow:0 40px 90px -50px rgba(46,38,32,.6)}
 .arcade .ed .ar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:scale 1.4s var(--ease)}
@@ -61,7 +55,7 @@
 .craft-pin .matte{position:absolute;inset:0;width:100%;height:100%;z-index:2;opacity:0;pointer-events:none;transition:opacity .8s ease;touch-action:pan-y;cursor:grab}
 .craft-pin.polish .matte{opacity:1;pointer-events:auto}
 .craft-pin.shine .matte{opacity:0!important;pointer-events:none;transition:opacity 1.6s ease .5s}
-.craft-pin .matte-hint{position:absolute;z-index:3;left:50%;bottom:9%;translate:-50% 0;padding:9px 14px;border-radius:999px;background:rgba(244,239,232,.82);backdrop-filter:blur(8px);opacity:0;transition:opacity .5s ease;pointer-events:none;white-space:nowrap}
+.craft-pin .matte-hint{position:absolute;z-index:3;left:50%;bottom:9%;translate:-50% 0;padding:9px 14px;border-radius:999px;background:rgba(227,207,179,.88);backdrop-filter:blur(8px);opacity:0;transition:opacity .5s ease;pointer-events:none;white-space:nowrap}
 .craft-pin.polish:not(.shine) .matte-hint:not(.gone){opacity:1}
 .craft-pin .sheen{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,243,214,.55) 50%,transparent 65%);translate:-120% 0}
 .craft-pin.shine .sheen{transition:translate 1.6s cubic-bezier(.62,0,.18,1);translate:120% 0}
@@ -80,7 +74,7 @@
 .find .geo{font-size:13px;letter-spacing:.24em;opacity:.6;margin:10px 0 50px}
 .find-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.4vw,34px)}
 .find-grid a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-height:220px;padding:30px 26px;overflow:hidden;
-  border-radius:50% 50% 4px 4px/30% 30% 4px 4px;background:rgba(244,239,232,.05);box-shadow:inset 0 0 0 1px rgba(244,239,232,.16);transition:box-shadow .5s ease}
+  border-radius:50% 50% 4px 4px/30% 30% 4px 4px;background:rgba(239,226,207,.05);box-shadow:inset 0 0 0 1px rgba(239,226,207,.16);transition:box-shadow .5s ease}
 .find-grid a::before{content:"";position:absolute;left:0;right:0;bottom:0;height:70%;background:radial-gradient(ellipse 80% 90% at 50% 100%,rgba(255,226,170,.28),transparent 70%);opacity:0;transform:translateY(20%);transition:opacity .6s ease,transform .8s var(--ease);pointer-events:none}
 .find-grid a:hover::before,.find-grid a:focus-visible::before{opacity:1;transform:none}
 .find-grid a:hover{box-shadow:inset 0 0 0 1px rgba(255,243,214,.5),0 0 40px -10px rgba(255,236,190,.35)}

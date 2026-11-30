@@ -9,14 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css?v=15">
-<link rel="stylesheet" href="assets/pages.css?v=15">
+<link rel="stylesheet" href="assets/base.css?v=16">
+<link rel="stylesheet" href="assets/pages.css?v=16">
 </head>
 <body data-page="collection">
 <main id="top">
   <header class="col-head">
     <div><span class="eyebrow tick">Automne · hiver</span><h1 class="display" style="margin-top:14px">Collection</h1></div>
-    <p class="lede">Six pièces cette saison, en petites quantités. Toutes en boutique, à Tanger.</p>
+    <p class="lede">Sept pièces cette saison, en petites quantités. Toutes en boutique, à Tanger.</p>
   </header>
   <div class="col-body">
     <div class="filter-bar"><div class="filters" id="filters" role="group" aria-label="Filtrer"><span class="pill" id="pill"></span></div><p class="count num" id="count" aria-live="polite"></p></div>
@@ -24,8 +24,8 @@
   </div>
   <footer data-shell></footer>
 </main>
-<script src="assets/catalog.js?v=15"></script>
-<script src="assets/shell.js?v=15"></script>
+<script src="assets/catalog.js?v=16"></script>
+<script src="assets/shell.js?v=16"></script>
 <script>
 (() => {
   const M = Mabs, P = M.P, $ = M.$, $$ = M.$$;
@@ -62,9 +62,6 @@
   document.fonts && document.fonts.ready.then(() => movePill($('#filters [aria-pressed=true]')));
   setTimeout(() => M.wall.sweep(), 300);
 })();
-  /* the filter steps aside while you read down the rail, and comes back as soon as you scroll up */
-  { const fb = document.querySelector('.filter-bar'); let y0 = scrollY;
-    addEventListener('scroll', () => { const y = scrollY, d = y - y0; if (Math.abs(d) < 6) return; fb.classList.toggle('away', d > 0 && y > 400); y0 = y }, { passive: true }) }
 </script>
 </body>
 </html>

@@ -39,9 +39,14 @@ window.Mabs = window.Mabs || {};
       d: 'Maille fine, rayures marine et crème, col polo. Sous un trench ou seul.',
       mat: 'Maille fine de coton.', fit: 'Droit, légèrement court.',
       care: 'Lavage à 30 degrés, séchage à plat.', with: ['trench-camel', 'jean'] },
+    'pantalon': { n: 'Pantalon large sable', p: 690, cat: 'Bas', color: 'Sable', hex: '#c4a882', ...pic('pantalon'),
+      sz: ['XS', 'S', 'M', 'L'], out: [], left: { XS: 1, S: 2, M: 1, L: 1 },
+      d: 'Laine mélangée, taille haute, plis devant, jambe très large. Il tombe jusqu’au sol.',
+      mat: 'Laine et viscose mélangées.', fit: 'Taille haute, jambe large et longue. La longueur s’ajuste en boutique.',
+      care: 'Nettoyage à sec.', with: ['cuir', 'polo'] },
   };
-  M.COL = ['trench-olive', 'pois', 'jean', 'trench-camel', 'cuir', 'polo'];
-  M.VIT = ['trench-camel', 'polo', 'jean', 'cuir'];
+  M.COL = ['trench-olive', 'pois', 'jean', 'trench-camel', 'cuir', 'pantalon', 'polo'];
+  M.VIT = ['trench-camel', 'polo', 'jean', 'cuir', 'pantalon'];
   M.stockOf = id => Object.values(M.P[id].left).reduce((s, n) => s + n, 0);
   M.firstSize = id => M.P[id].sz.find(s => !M.P[id].out.includes(s) && (M.P[id].left[s] ?? 1) > 0) || M.P[id].sz[0];
 })();

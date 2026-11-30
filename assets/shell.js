@@ -49,19 +49,18 @@ window.Mabs = window.Mabs || {};
         <div><span class="eyebrow">Nous écrire</span><p><a href="https://wa.me/${M.SHOP.wa}" target="_blank" rel="noopener">${ic('i-chat')}WhatsApp <span class="num">${M.SHOP.waTxt}</span></a><br><a href="https://www.instagram.com/${M.SHOP.ig}/" target="_blank" rel="noopener">${ic('i-photo')}@${M.SHOP.ig}</a><span class="ft-soc">Instagram · <a href="https://www.tiktok.com/@${M.SHOP.ig}" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.facebook.com/${M.SHOP.ig}" target="_blank" rel="noopener">Facebook</a></span></p></div>
         <div><span class="eyebrow">Échanges</span><p style="max-width:34ch">Échange sous 3 jours après l'achat. Le bon d'avoir reste valable 15 jours, l'avance 10 jours.</p></div>
       </div>
-      <div class="note"><span>© Mabs Outfitters, ${M.SHOP.city}</span><span>Maquette Kiwi · photos générées et prix de démonstration</span></div>
+      <div class="note"><span>© Mabs Outfitters, ${M.SHOP.city}</span><a href="https://kiwi-os.com" target="_blank" rel="noopener">Powered by Kiwi-os.com</a></div>
     </div>`;
   }
 
-  /* drawer, toast, maquette label */
+  /* drawer, toast */
   document.body.insertAdjacentHTML('beforeend', `
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drH" tabindex="-1">
   <div class="dr-top"><span class="eyebrow" id="drKind">La pièce</span><button class="dr-x" type="button" id="drX" aria-label="Fermer">${ic('i-close')}</button></div>
   <div class="dr-body" id="drBody"></div><div class="dr-act" id="drAct"></div>
 </aside>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<span class="maquette">Maquette</span>`);
+<div class="toast" id="toast" role="status" aria-live="polite"></div>`);
 
   let tt; M.toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600) };
 
