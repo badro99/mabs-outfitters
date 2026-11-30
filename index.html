@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/cabines-v4.jpg" media="(min-width:641px)"><link rel="preload" as="image" href="img/cabine-solo-v3.jpg" media="(max-width:640px)">
-<link rel="stylesheet" href="assets/base.css?v=11">
-<link rel="stylesheet" href="assets/home.css?v=11">
+<link rel="stylesheet" href="assets/base.css?v=12">
+<link rel="stylesheet" href="assets/home.css?v=12">
 </head>
 <body data-page="home">
 
@@ -154,22 +154,22 @@ l-12 25 -253 0 c-183 0 -256 -3 -265 -12z"/></g></g></svg>
 
 
   <section class="vitrine" id="vitrine" aria-labelledby="vit-h">
-    <div class="wrap">
-      <div class="sec-head" data-reveal><span class="eyebrow tick">01 · Cette semaine</span><h2 class="display" id="vit-h">La vitrine</h2><p>Touchez un point pour voir la pièce, les tailles et ce qui reste en boutique.</p></div>
-      <div class="vit-grid">
-        <div class="vit-frame" data-reveal>
-          <picture><source media="(max-width:860px)" srcset="img/vitrine-solo.jpg"><img src="img/vitrine-v2.jpg" alt="La vitrine dans une grande niche en arche en tadelakt : trench court camel, polo rayé et jean brut à gauche, blouson en cuir sur un pouf bouclette, un vase de pampa à droite" loading="lazy"></picture>
-          <button class="hot" style="--x:20.3%;--y:43.9%;--mx:20.6%;--my:40%" data-q="trench-camel" aria-label="Trench court camel"><span class="tip">Trench court camel</span></button>
-          <button class="hot" style="--x:27.9%;--y:37.9%;--mx:26.8%;--my:36.2%" data-q="polo" aria-label="Polo rayé marine"><span class="tip">Polo rayé marine</span></button>
-          <button class="hot" style="--x:26.7%;--y:76.8%;--mx:24.8%;--my:73.2%" data-q="jean" aria-label="Jean large brut"><span class="tip">Jean large brut</span></button>
-          <button class="hot" style="--x:54.7%;--y:57.1%;--mx:54.5%;--my:55.5%" data-q="cuir" aria-label="Blouson en cuir"><span class="tip">Blouson en cuir</span></button>
-        </div>
-        <div class="vit-side" data-reveal>
-          <h3 class="serif">Camel, rayé marine et denim brut.</h3>
-          <p>Les quatre pièces de la vitrine, en boutique et en ligne.</p>
-          <ol id="vitList"></ol>
-          <div class="look"><button class="btn" type="button" id="lookAll"><svg class="ic"><use href="#i-bag"/></svg>Toute la tenue</button></div>
-        </div>
+    <!-- the photo is the section: the mannequins in the arch on the left, the words on the bare wall to the right -->
+    <div class="vit-stage">
+      <div class="vit-photo">
+        <picture><source media="(max-width:1099px)" srcset="img/vitrine-solo.jpg"><img src="img/vitrine-wide.jpg" alt="La vitrine dans une grande niche en arche en tadelakt : trench court camel, polo rayé et jean brut, blouson en cuir sur un pouf bouclette, un vase de pampa" loading="lazy"></picture>
+        <button class="hot" style="--x:10.1%;--y:43.9%;--mx:20.6%;--my:40%" data-q="trench-camel" aria-label="Trench court camel"><span class="tip">Trench court camel</span></button>
+        <button class="hot" style="--x:13.9%;--y:37.9%;--mx:26.8%;--my:36.2%" data-q="polo" aria-label="Polo rayé marine"><span class="tip">Polo rayé marine</span></button>
+        <button class="hot" style="--x:13.3%;--y:76.8%;--mx:24.8%;--my:73.2%" data-q="jean" aria-label="Jean large brut"><span class="tip">Jean large brut</span></button>
+        <button class="hot" style="--x:27.2%;--y:57.1%;--mx:54.5%;--my:55.5%" data-q="cuir" aria-label="Blouson en cuir"><span class="tip">Blouson en cuir</span></button>
+      </div>
+      <div class="vit-side" data-reveal>
+        <span class="eyebrow tick">01 · Cette semaine</span>
+        <h2 class="display" id="vit-h">La vitrine</h2>
+        <h3 class="serif">Camel, rayé marine et denim brut.</h3>
+        <p>Touchez un point pour voir la pièce, les tailles et ce qui reste en boutique.</p>
+        <ol id="vitList"></ol>
+        <div class="look"><button class="btn" type="button" id="lookAll"><svg class="ic"><use href="#i-bag"/></svg>Toute la tenue</button></div>
       </div>
     </div>
   </section>
@@ -227,8 +227,8 @@ l-12 25 -253 0 c-183 0 -256 -3 -265 -12z"/></g></g></svg>
   <footer data-shell></footer>
 </main>
 
-<script src="assets/catalog.js?v=11"></script>
-<script src="assets/shell.js?v=11"></script>
-<script src="assets/home.js?v=11"></script>
+<script src="assets/catalog.js?v=12"></script>
+<script src="assets/shell.js?v=12"></script>
+<script src="assets/home.js?v=12"></script>
 </body>
 </html>
