@@ -37,6 +37,10 @@
   @keyframes haloOn{from{opacity:0}to{opacity:1}}
 }
 /* words */
+/* the hero's dots: their own coordinates (desktop photo, then the phone photo with the middle cabin only) */
+.hero-photo .hot{left:var(--hx);top:var(--hy)}
+.hero-photo .hot .tip{z-index:4}
+@media (max-width:640px){.hero-photo .hot{left:var(--sx);top:var(--sy)}.hero-photo .hot.side{display:none}}
 .hero-caption{position:absolute;left:var(--gut);bottom:9vh;max-width:min(520px,80vw);color:var(--ivory);z-index:3;opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .9s var(--ease)}
 .hero-caption.on{opacity:1;transform:none}
 .hero-caption .serif{font-size:clamp(26px,2.6vw,40px);line-height:1.12;margin-top:12px;text-shadow:0 2px 24px rgba(30,25,21,.35)}
@@ -104,7 +108,7 @@ body.dark[data-page=home] .bag-btn .n{background:var(--ivory);color:var(--ink)}
 .lk-side .eyebrow{margin-bottom:14px}
 .lk-side h2{font-size:clamp(44px,4.4vw,80px);margin:0 0 clamp(18px,2.4vw,34px)}
 /* the knit and the pois are pale: a dark ring keeps the dots readable on them */
-.lk-photo .hot::before{box-shadow:0 0 0 3px rgba(46,38,32,.42),0 2px 10px rgba(0,0,0,.3)}
+.lk-photo .hot::before,.hero-photo .hot::before{box-shadow:0 0 0 3px rgba(46,38,32,.42),0 2px 10px rgba(0,0,0,.3)}
 .lk-looks{display:grid;gap:clamp(18px,2.2vw,30px)}
 .lk h3{font-size:clamp(20px,1.6vw,26px);line-height:1.15;margin:0 0 6px;font-weight:400;letter-spacing:-.015em}
 .lk ol{list-style:none;border-top:1px solid var(--line)}

@@ -30,14 +30,14 @@
 
   /* scroll choreography, in rAF */
   const hero = $('#hero'), stage = $('#heroStage'), cap = $('#heroCap');
-  /* hero layout. Desktop photo (cabines-v2, 1836 x 1024): the side cabins' outer edges at x 246 and 1590, the middle crown at y 352,
-     her shoes end at y 975. Phone photo (cabine-solo, 1122 x 1402): one arch, outer edges x 262 and 830, crown y 205, shoes end y 1312.
+  /* hero layout. Desktop photo (cabines-v6, 1536 x 1024): the side cabins' outer edges at x 98 and 1448, the middle crown at y 352,
+     the mannequins' shoes end at y 952. Phone photo (cabine-solo-v5, 1122 x 1402): one arch, outer edges x 252 and 816, crown y 196, shoes end y 1270.
      Desktop: the side cabins meet the screen edges when her full height and the sign fit; on a short wide window the cabins come in
      from the edges (never below 80% of that zoom) so her shoes stay in view. Phone: the arch fills ~92% of the width. */
   const photo = $('#heroPhoto'), sign = $('.sign', hero);
   const placeModel = () => {
     const W = stage.clientWidth, H = stage.clientHeight, ph = W <= 640;
-    const D = ph ? { w: 1122, h: 1402, l: 262, r: 830, crown: 205, feet: 1312 } : { w: 1836, h: 1024, l: 246, r: 1590, crown: 352, feet: 975 };
+    const D = ph ? { w: 1122, h: 1402, l: 252, r: 816, crown: 196, feet: 1270 } : { w: 1536, h: 1024, l: 98, r: 1448, crown: 352, feet: 952 };
     // the sign's SVG has room around the letters for the halo: letters are 2400 of its 2720 units wide, 200 units below its top
     const lw = sign.offsetWidth * 2400 / 2720, sh = lw * 1227 / 2400, pad = lw * 200 / 2400, need = sh + 2 * Math.max(18, H * .03);
     const span = D.r - D.l, edgeK = (ph ? W * .92 : W) / span, fitK = (H - need) / (D.feet - D.crown);
