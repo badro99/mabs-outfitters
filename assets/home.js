@@ -36,8 +36,8 @@
      from the edges (never below 80% of that zoom) so her shoes stay in view. Phone: the arch fills ~92% of the width. */
   const photo = $('#heroPhoto'), sign = $('.sign', hero);
   /* the photos carry extra floor below the feet (cabines-v8 1536 x 1200, cabine-solo-v7 1072 x 1667): the feet stand at ~88% of the
-     screen, the hero runs on past the fold as far as the photo goes (at most 125% of the screen), and its last stretch melts into the
-     page wall under a soft blur (--fs: where the melt starts). The caption stays on the first screen. */
+     screen, the hero runs on past the fold to a fifth of a screen below her shoes, and that last stretch of floor fades into the
+     page wall on an eased curve, no blur (--fs: where the fade starts, just under the shoes). The caption stays on the first screen. */
   const pin = $('.hero-pin', hero);
   const placeModel = () => {
     const W = stage.clientWidth, H = innerHeight, ph = W <= 640;
@@ -48,12 +48,12 @@
     let k = ph ? Math.min(edgeK, fitK) : Math.max(Math.min(edgeK, fitK), edgeK * .8);
     k = Math.max(k, W / D.w);
     const top = need - D.crown * k; // a positive top fades into the wall gradient above
-    const feetY = top + D.feet * k, pinH = Math.max(H, Math.min(top + D.h * k, H * 1.25));
+    const feetY = top + D.feet * k, pinH = Math.max(H, Math.min(top + D.h * k, feetY + H * .2));
     Object.assign(photo.style, { left: W / 2 - (D.l + span / 2) * k + 'px', top: top + 'px', width: D.w * k + 'px', height: D.h * k + 'px' });
     photo.classList.toggle('flush', top <= 0);
     sign.style.top = Math.max(14, (top + D.crown * k - sh) / 2) - pad + 'px';
     pin.style.height = pinH + 'px';
-    pin.style.setProperty('--fs', Math.min(pinH - 90, feetY + 24 * k) + 'px');
+    pin.style.setProperty('--fs', Math.min(pinH - 120, feetY + 6 * k) + 'px');
     cap.style.bottom = pinH - H + H * .09 + 'px';
   };
   addEventListener('resize', placeModel); placeModel();

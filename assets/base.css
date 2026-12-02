@@ -16,11 +16,12 @@ em,i{font-style:normal}
 :focus-visible{outline:1.5px solid var(--ink);outline-offset:3px;border-radius:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ── the wall: the shop's real plaster (their own photo, made seamless) behind every page, darkening for the night sections ── */
-html{background:#ccbaa8;overscroll-behavior-y:none}
-body::before,body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none}
-body::before{background:#ccbaa8 url(../img/wall-mabs.webp) center top/1100px repeat}
-body::after{z-index:-1;background:linear-gradient(rgba(36,29,24,.88),rgba(36,29,24,.88)),#2c2622 url(../img/wall-mabs.webp) center top/1100px repeat;opacity:0;transition:opacity .8s ease}
+/* ── the wall: the vitrine's own plaster, made seamless and evenly lit, in exactly its shade. It is painted on the page
+   itself, so it scrolls with everything on it and never slides behind a photo or a niche. Night sections dim it with a plain veil. ── */
+:root{--wall:#ac9c8d;--tile:700px}
+@media (max-width:640px){:root{--tile:340px}}
+html{background:var(--wall) url(../img/wall-plaster.webp) 0 0/var(--tile) repeat;overscroll-behavior-y:none}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:rgba(36,29,24,.9);opacity:0;transition:opacity .8s ease}
 body.dark::after{opacity:1}
 
 /* ── type ───────────────────────────────────────────────── */
@@ -119,7 +120,7 @@ section{position:relative}
 .dr-x{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
 .dr-x:hover{background:rgba(46,38,32,.07)}
 .dr-body{overflow:auto;padding:0 22px 22px;flex:1}
-.dr-img{aspect-ratio:1/1;border-radius:50% 50% 4px 4px/50% 50% 4px 4px;overflow:hidden;background:#ccbaa8 url(../img/wall-mabs.webp) center/700px;margin-bottom:22px}
+.dr-img{aspect-ratio:1/1;border-radius:50% 50% 4px 4px/50% 50% 4px 4px;overflow:hidden;background:var(--wall) url(../img/wall-plaster.webp) 0 0/var(--tile);margin-bottom:22px}
 /* the whole piece, floating on the plaster: never cropped */
 .dr-img img{width:100%;height:100%;object-fit:contain;padding:7% 0 4%;filter:drop-shadow(0 16px 14px rgba(46,38,32,.28))}
 .dr-body h3{font-size:36px;margin-bottom:6px}
@@ -220,6 +221,11 @@ a.dr-img{display:block}
 .card .ph{--ni:7% 18% 11% 16%;aspect-ratio:3/4.2;border-radius:0;overflow:visible;box-shadow:none;
   background:url(../img/niche-card.png) center/100% 100% no-repeat}
 .card .ph img{top:7%;left:17%;right:auto;bottom:auto;width:64%;height:82%}
+/* the niche carries its own patch of plaster under the carving, so when the rail slides sideways the texture slides with it;
+   its edges fade into the page wall, same shade, so no edge shows */
+.card .ph-wrap::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--wall) url(../img/wall-plaster.webp) 0 0/var(--tile);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
 .card .ph .pk{object-fit:contain;object-position:50% 45%;padding:2% 0 1%;filter:drop-shadow(0 16px 14px rgba(46,38,32,.28))}
 /* hover: a soft pool of light on the garment, fully faded before any edge, so no line ever shows */
 .card .ph::after{inset:var(--ni);border-radius:0;box-shadow:none;mix-blend-mode:soft-light;

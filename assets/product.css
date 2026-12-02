@@ -111,7 +111,10 @@ details.acc .acc-b{padding:0 0 22px;color:var(--ink-2);max-width:44ch}
   .stage{width:100%;justify-self:stretch;max-width:none;height:auto;aspect-ratio:auto;background:none;cursor:auto}
   .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:0 var(--gut);scrollbar-width:none}
   .gal::-webkit-scrollbar{display:none}
-  .gal figure{flex:0 0 86%;aspect-ratio:4/5;scroll-snap-align:center;position:relative;background:url(../img/niche-arch.png) center/100% 100% no-repeat}
+  .gal figure{flex:0 0 86%;aspect-ratio:4/5;scroll-snap-align:center;position:relative}
+  .gal figure::before{content:"";position:absolute;inset:0;pointer-events:none;background:url(../img/niche-arch.png) center/100% 100% no-repeat,var(--wall) url(../img/wall-plaster.webp) 0 0/var(--tile);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
   .gal figure img{position:absolute;top:5.9%;right:15%;bottom:11.9%;left:13.3%;width:71.7%;height:82.2%;object-fit:cover;border-radius:50% 50% 0 0/35% 35% 0 0}
   .gal figure img.cutout{top:8%;right:15%;bottom:10.6%;left:13.3%;height:81.4%;object-fit:contain;object-position:50% 100%;border-radius:0;filter:drop-shadow(0 18px 14px rgba(46,38,32,.3))}
   .dots-nav{display:flex;justify-content:center;gap:8px;margin-top:14px}
