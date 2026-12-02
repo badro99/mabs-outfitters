@@ -30,18 +30,18 @@
 
   /* scroll choreography, in rAF */
   const hero = $('#hero'), stage = $('#heroStage'), cap = $('#heroCap');
-  /* hero layout. Desktop photo (cabines-v6, 1536 x 1024): the side cabins' outer edges at x 98 and 1448, the middle crown at y 352,
-     the mannequins' shoes end at y 952. Phone photo (cabine-solo-v5, 1122 x 1402): one arch, outer edges x 252 and 816, crown y 196, shoes end y 1270.
+  /* hero layout. Desktop photo (cabines-v8, 1536 x 1200): the side cabins' outer edges at x 80 and 1462, the arches' crown at y 318,
+     the mannequins' shoes end at y 956. Phone photo (cabine-solo-v7, 1072 x 1667): one arch, outer edges x 222 and 815, crown y 222, shoes end y 1352.
      Desktop: the side cabins meet the screen edges when her full height and the sign fit; on a short wide window the cabins come in
      from the edges (never below 80% of that zoom) so her shoes stay in view. Phone: the arch fills ~92% of the width. */
   const photo = $('#heroPhoto'), sign = $('.sign', hero);
-  /* the photos carry extra floor below the feet (cabines-v7 1536 x 1200, cabine-solo-v6 1122 x 1600): the feet stand at ~88% of the
+  /* the photos carry extra floor below the feet (cabines-v8 1536 x 1200, cabine-solo-v7 1072 x 1667): the feet stand at ~88% of the
      screen, the hero runs on past the fold as far as the photo goes (at most 125% of the screen), and its last stretch melts into the
      page wall under a soft blur (--fs: where the melt starts). The caption stays on the first screen. */
   const pin = $('.hero-pin', hero);
   const placeModel = () => {
     const W = stage.clientWidth, H = innerHeight, ph = W <= 640;
-    const D = ph ? { w: 1122, h: 1600, l: 252, r: 816, crown: 196, feet: 1270 } : { w: 1536, h: 1200, l: 98, r: 1448, crown: 352, feet: 952 };
+    const D = ph ? { w: 1072, h: 1667, l: 222, r: 815, crown: 222, feet: 1352 } : { w: 1536, h: 1200, l: 80, r: 1462, crown: 318, feet: 956 };
     // the sign's SVG has room around the letters for the halo: letters are 2400 of its 2720 units wide, 200 units below its top
     const lw = sign.offsetWidth * 2400 / 2720, sh = lw * 1227 / 2400, pad = lw * 200 / 2400, need = sh + 2 * Math.max(18, H * .03);
     const span = D.r - D.l, edgeK = (ph ? W * .92 : W) / span, fitK = (H * .88 - need) / (D.feet - D.crown);

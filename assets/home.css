@@ -1,5 +1,5 @@
 /* ── intro ──────────────────────────────────────────────── */
-.intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#d2b799 url(../img/tadelakt-a.jpg) center/cover;transition:clip-path 1s var(--ease)}
+.intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#ccbaa8 url(../img/wall-mabs.webp) center top/1100px repeat;transition:clip-path 1s var(--ease)}
 .intro.out{clip-path:inset(0 0 100% 0)}
 .intro svg{width:min(52vw,340px);height:auto;color:var(--ink);overflow:visible}
 .intro .m path{fill:transparent;stroke:currentColor;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;
@@ -17,9 +17,10 @@
 .hero-pin{position:relative;height:100vh;height:100svh;overflow:hidden}
 /* the wall above the photo, matched to the photo's plaster */
 .hero-stage{position:absolute;inset:0;-webkit-mask-image:linear-gradient(#000 var(--fs,100%),transparent);mask-image:linear-gradient(#000 var(--fs,100%),transparent);
-  background:radial-gradient(ellipse 34% 70% at 50% 100%,rgba(255,236,206,.22),transparent 70%),linear-gradient(90deg,#b88d64,#cda075 22%,#d1a377 50%,#c89b70 78%,#a7835c)}
+  background:radial-gradient(ellipse 34% 70% at 50% 100%,rgba(255,236,206,.22),transparent 70%),linear-gradient(90deg,#928272,#c1ac94 22%,#c8b297 50%,#baa792 78%,#7d7063)}
+@media (max-width:640px){.hero-stage{background:linear-gradient(90deg,#a39383,#ab9a89 22%,#c9b49e 50%,#9f8e7e 78%,#857565)}}
 .hero-stage::before{content:"";position:absolute;left:0;right:0;top:0;height:50%;pointer-events:none;opacity:.5;mix-blend-mode:soft-light;
-  background:url(../img/tadelakt-sable.jpg) center top/cover no-repeat}
+  background:url(../img/wall-mabs.webp) center top/1100px repeat}
 /* the photo frame is placed by home.js: the outer edges of the side cabins meet the screen edges, room kept above for the sign */
 .hero-photo{position:absolute;-webkit-mask-image:linear-gradient(transparent,#000 7%);mask-image:linear-gradient(transparent,#000 7%)}
 .hero-photo.flush{-webkit-mask-image:none;mask-image:none}

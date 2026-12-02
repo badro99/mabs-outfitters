@@ -16,11 +16,11 @@ em,i{font-style:normal}
 :focus-visible{outline:1.5px solid var(--ink);outline-offset:3px;border-radius:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ── the wall: one sand tadelakt behind every page, darkening for the night sections ── */
-html{background:#d2b799;overscroll-behavior-y:none}
+/* ── the wall: the shop's real plaster (their own photo, made seamless) behind every page, darkening for the night sections ── */
+html{background:#ccbaa8;overscroll-behavior-y:none}
 body::before,body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none}
-body::before{background:#d2b799 url(../img/tadelakt-a.jpg) center/cover}
-body::after{z-index:-1;background:linear-gradient(rgba(36,29,24,.88),rgba(36,29,24,.88)),#2c2622 url(../img/tadelakt-a.jpg) center/cover;opacity:0;transition:opacity .8s ease}
+body::before{background:#ccbaa8 url(../img/wall-mabs.webp) center top/1100px repeat}
+body::after{z-index:-1;background:linear-gradient(rgba(36,29,24,.88),rgba(36,29,24,.88)),#2c2622 url(../img/wall-mabs.webp) center top/1100px repeat;opacity:0;transition:opacity .8s ease}
 body.dark::after{opacity:1}
 
 /* ── type ───────────────────────────────────────────────── */
@@ -119,7 +119,7 @@ section{position:relative}
 .dr-x{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
 .dr-x:hover{background:rgba(46,38,32,.07)}
 .dr-body{overflow:auto;padding:0 22px 22px;flex:1}
-.dr-img{aspect-ratio:1/1;border-radius:50% 50% 4px 4px/50% 50% 4px 4px;overflow:hidden;background:#d2b799 url(../img/tadelakt-a.jpg) center/cover;margin-bottom:22px}
+.dr-img{aspect-ratio:1/1;border-radius:50% 50% 4px 4px/50% 50% 4px 4px;overflow:hidden;background:#ccbaa8 url(../img/wall-mabs.webp) center/700px;margin-bottom:22px}
 /* the whole piece, floating on the plaster: never cropped */
 .dr-img img{width:100%;height:100%;object-fit:contain;padding:7% 0 4%;filter:drop-shadow(0 16px 14px rgba(46,38,32,.28))}
 .dr-body h3{font-size:36px;margin-bottom:6px}
