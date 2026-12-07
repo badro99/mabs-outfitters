@@ -39,7 +39,13 @@ body.dark::after{opacity:1}
 body.dark .hd{color:var(--ivory)}
 .hd .logo{display:block;width:74px;height:38px}
 .hd .logo svg{width:100%;height:100%;fill:currentColor}
-.nav{display:flex;gap:30px}
+.nav{display:flex;align-items:center;gap:30px}
+/* Collection opens a small menu: new arrivals, best sellers, everything */
+.dd{position:relative}
+.dd-menu{position:absolute;left:-20px;top:100%;min-width:230px;padding:10px 20px;display:flex;flex-direction:column;background:#fff;color:var(--ink);border-radius:6px;
+  box-shadow:0 0 0 1px var(--line),0 20px 44px -20px rgba(46,38,32,.4);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .25s ease,transform .3s var(--ease),visibility 0s .3s}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .3s var(--ease)}
+.dd-menu a{padding:10px 0;white-space:nowrap}
 .nav a{position:relative;padding:6px 0}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
 .nav a:hover::after{transform:scaleX(1);transform-origin:left}
@@ -70,7 +76,7 @@ section{position:relative}
 .btn[disabled]{opacity:.35;pointer-events:none}
 /* collection */
 .collection{padding:4vh 0 20vh}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(230px,24vw,340px);gap:clamp(16px,2.2vw,32px);overflow-x:auto;scroll-snap-type:x mandatory;
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(220px,24vw,360px);gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;
   padding:20px var(--gut) 34px;scroll-padding-inline:var(--gut);scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
 .rail::-webkit-scrollbar{display:none}
 .rail.drag{cursor:grabbing;scroll-snap-type:none}
@@ -98,14 +104,20 @@ section{position:relative}
 /* icons (Material Symbols, outlined 400) */
 .ic{width:22px;height:22px;fill:currentColor;flex:none}
 /* footer */
-.ft{padding:18vh 0 40px;color:var(--ivory)}
+/* the footer is its own solid night colour (the wall under the night veil), so it sits the same under white pages and plaster ones */
+.ft{padding:18vh 0 40px;color:var(--ivory);background:#322a24}
 .ft .big{width:min(100%,980px);margin:0 auto 12vh;color:var(--taupe)}
 .ft .big svg{width:100%;height:auto;fill:currentColor}
 .ft-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;border-top:1px solid rgba(239,226,207,.18);padding-top:34px}
 .ft-grid a{display:inline-flex;gap:10px;align-items:center;padding:6px 0;opacity:.85}
 .ft-grid a:hover{opacity:1}
 .ft-hours{display:block;font-size:13px;opacity:.6;padding-left:32px;margin-bottom:4px}
-.ft-soc{display:block;font-size:13px;opacity:.6;padding-left:32px}.ft-soc a{display:inline;padding:0;opacity:1;text-decoration:underline;text-underline-offset:3px}
+/* the shop's social accounts, as their logos */
+.soc{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.soc a,.ft-grid .soc a{display:grid;place-items:center;width:42px;height:42px;padding:0;border-radius:50%;opacity:.85;transition:opacity .3s ease,background .3s ease}
+.soc a:hover{opacity:1;background:rgba(127,112,99,.16)}
+.soc .ic,.mnav-foot .soc .ic{width:19px;height:19px}
+.ft-soc{margin:10px 0 0 -11px}
 .ft .note{margin-top:60px;opacity:.5;font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .ft .note .ft-kiwi{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:700px){.ft-grid{grid-template-columns:1fr}}
@@ -194,8 +206,10 @@ section,[id]{scroll-margin-top:96px}
   opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .55s var(--ease),letter-spacing .4s var(--ease)}
 .mnav nav a:hover{letter-spacing:.2em}
 .mnav.on nav a{opacity:1;transform:none}
-.mnav.on nav a:nth-child(2){transition-delay:.04s}.mnav.on nav a:nth-child(3){transition-delay:.08s}.mnav.on nav a:nth-child(4){transition-delay:.12s}
-.mnav-foot{margin-top:auto;display:flex;flex-direction:column;gap:12px;font-size:14px;letter-spacing:.06em;font-weight:450}
+.mnav.on nav a:nth-child(2){transition-delay:.04s}.mnav.on nav a:nth-child(3){transition-delay:.08s}.mnav.on nav a:nth-child(5){transition-delay:.12s}.mnav.on nav a:nth-child(6){transition-delay:.16s}
+.mnav nav a[aria-current=page]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.mnav-sep{display:block;width:44px;height:1px;background:currentColor;opacity:.3;margin:16px 0}
+.mnav-foot{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:10px;font-size:14px;letter-spacing:.06em;font-weight:450}
 .mnav-foot a{display:inline-flex;gap:10px;align-items:center}
 .mnav-foot .ic{width:18px;height:18px}
 .menu-btn:focus,.menu-btn:focus-visible{outline:none}
@@ -212,25 +226,20 @@ a.dr-img{display:block}
 .tick{display:inline-flex;align-items:center;gap:12px}
 .tick::before{content:"";width:2px;height:14px;border-radius:2px;background:var(--camel);box-shadow:0 0 8px 1px rgba(255,220,160,.7)}
 
-/* card: arch recess in the live wall */
-.card .ph{background:rgba(46,38,32,.07);box-shadow:inset 0 10px 22px -12px rgba(46,38,32,.45),inset 0 -1px 0 rgba(255,243,214,.4)}
-.card .ph img{position:absolute;inset:0}
-.card .sub{font-size:13px;opacity:.6;margin-top:4px}
-
-/* card: each piece hangs in a niche carved into the tadelakt wall. img/niche-card.png holds only the carving's
-   shadow and light; the page's own wall shows through it, so the texture is the same inside and out. */
-.card .ph{--ni:7% 18% 11% 16%;aspect-ratio:3/4.2;border-radius:0;overflow:visible;box-shadow:none;
-  background:url(../img/niche-card.png) center/100% 100% no-repeat}
-.card .ph img{top:7%;left:17%;right:auto;bottom:auto;width:64%;height:82%}
-/* the niche carries its own patch of plaster under the carving, so when the rail slides sideways the texture slides with it;
-   its edges fade into the page wall, same shade, so no edge shows */
-.card .ph-wrap::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--wall) url(../img/wall-plaster.webp) 0 0/var(--tile);
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;
-  mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
-.card .ph .pk{object-fit:contain;object-position:50% 45%;padding:2% 0 1%;filter:drop-shadow(0 16px 14px rgba(46,38,32,.28))}
-/* hover: a soft pool of light on the garment, fully faded before any edge, so no line ever shows */
-.card .ph::after{inset:var(--ni);border-radius:0;box-shadow:none;mix-blend-mode:soft-light;
-  background:radial-gradient(ellipse 46% 40% at 50% 42%,rgba(255,236,200,.85),rgba(255,236,200,.3) 55%,transparent 100%)}
+/* card: the piece on a plain off-white tile, square corners, like a lookbook page; name, price and colour underneath */
+:root{--tile-bg:#f5f3ef}
+.card .ph{aspect-ratio:4/5;border-radius:0;overflow:hidden;box-shadow:none;background:var(--tile-bg)}
+.card .ph .pk{top:6%;left:8%;right:auto;bottom:auto;width:84%;height:88%;object-fit:contain;object-position:50% 50%;padding:0;filter:none}
+.card:hover .ph .pk{scale:1.04}
+.card .ph::after{display:none}
+.card .badge{position:absolute;left:12px;top:12px;z-index:2;padding:5px 11px;border-radius:999px;background:#fff;font-size:12px;line-height:1.2;pointer-events:none}
+.card .add{background:#fff;box-shadow:0 6px 18px -8px rgba(0,0,0,.25)}
+.card .meta{display:block;margin-top:12px;padding:0 2px}
+.card .meta b,.arcade .card .meta b{display:block;font-family:var(--sans);font-weight:400;font-size:15px;line-height:1.3;white-space:normal}
+.card .meta span{display:block;margin-top:3px;font-size:14px;color:var(--ink-2)}
+.card .sw{display:flex;align-items:center;gap:8px;margin-top:9px;padding:0 2px;font-size:12px;color:var(--ink-2)}
+.card .sw i{width:13px;height:13px;flex:none;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.card .sw em{margin-left:auto;color:#8a4b2c;white-space:nowrap}
 
 table.guide{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
 table.guide th{font:450 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.6;text-align:left;padding:10px 0}
@@ -241,5 +250,8 @@ section[data-dark]>*{transition:opacity .7s ease}
 body:not(.dark) section[data-dark]>*{opacity:.08}
 @media (prefers-reduced-motion:reduce){body:not(.dark) section[data-dark]>*{opacity:1}}
 
-@media (max-width:900px){.ft{padding-top:10vh}.card .meta{flex-direction:column;gap:2px}body:has(.pdp) .ft{padding-bottom:110px}}
+@media (max-width:900px){.ft{padding-top:10vh}body:has(.pdp) .ft{padding-bottom:110px}}
 .num{white-space:nowrap}
+
+/* white pages: the collection page, and every stretch under la vitrine */
+html.white{background:#fff}

@@ -1,7 +1,7 @@
 /* ── intro ──────────────────────────────────────────────── */
 .intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--wall) url(../img/wall-plaster.webp) 0 0/var(--tile) repeat;transition:clip-path 1s var(--ease)}
 .intro.out{clip-path:inset(0 0 100% 0)}
-.intro svg{width:min(52vw,340px);height:auto;color:var(--ink);overflow:visible}
+.intro svg{width:min(30vw,170px);height:auto;color:var(--ink);overflow:visible}
 .intro .m path{fill:transparent;stroke:currentColor;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;
   animation:draw .95s var(--ease) forwards, fill .4s ease .8s forwards}
 .intro .m path:nth-child(2){animation-delay:.08s,.84s}.intro .m path:nth-child(3){animation-delay:.16s,.88s}.intro .m path:nth-child(4){animation-delay:.24s,.92s}
@@ -102,10 +102,11 @@ body.dark[data-page=home] .bag-btn .n{background:var(--ivory);color:var(--ink)}
 }
 
 /* ── collection rail ───────────────────────────────────── */
-.collection{padding:16vh 0 20vh}
+/* under la vitrine the page goes back to plain white: the plaster fades out over the top of the collection, then it is white to the footer */
+.collection{padding:16vh 0 14vh;background:linear-gradient(rgba(255,255,255,0),#fff 15vh)}
 
 /* ── les looks: a second window, the photo is the section, the words on the bare wall at left ── */
-.looks{position:relative;margin-top:6vh}
+.looks{position:relative;padding:2vh 0 12vh;background:#fff}
 .lk-stage{position:relative}
 .lk-photo{position:relative;aspect-ratio:1536/880;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}
 .lk-photo picture,.lk-photo img{display:block;width:100%;height:100%;object-fit:cover}

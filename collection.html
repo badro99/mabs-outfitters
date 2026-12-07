@@ -1,22 +1,22 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" class="white">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Collection · Mabs Outfitters</title>
 <meta name="description" content="La collection automne hiver de Mabs Outfitters, à Tanger : trenchs, blouses, denim et cuir, en petites quantités.">
-<meta name="theme-color" content="#ac9c8d">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css?v=27">
-<link rel="stylesheet" href="assets/pages.css?v=26">
+<link rel="stylesheet" href="assets/base.css?v=28">
+<link rel="stylesheet" href="assets/pages.css?v=28">
 </head>
 <body data-page="collection">
 <main id="top">
   <header class="col-head">
-    <div><span class="eyebrow tick">Automne · hiver</span><h1 class="display" style="margin-top:14px">Collection</h1></div>
-    <p class="lede">Dix-huit pièces cette saison, en petites quantités. Toutes en boutique, à Tanger.</p>
+    <div><span class="eyebrow tick" id="colEy">Automne · hiver</span><h1 class="display" id="colH" style="margin-top:14px">Collection</h1></div>
+    <p class="lede" id="colL">Dix-huit pièces cette saison, en petites quantités. Toutes en boutique, à Tanger.</p>
   </header>
   <div class="col-body">
     <div class="filter-bar"><div class="filters" id="filters" role="group" aria-label="Filtrer"><span class="pill" id="pill"></span></div></div>
@@ -24,18 +24,24 @@
   </div>
   <footer data-shell></footer>
 </main>
-<script src="assets/catalog.js?v=26"></script>
-<script src="assets/shell.js?v=27"></script>
+<script src="assets/catalog.js?v=28"></script>
+<script src="assets/shell.js?v=28"></script>
 <script>
 (() => {
   const M = Mabs, P = M.P, $ = M.$, $$ = M.$$;
-  const cats = ['Tout', ...new Set(M.COL.map(id => P[id].cat))];
+  /* which way in: ?vue=nouveautes, ?vue=meilleures-ventes, or everything */
+  const q = new URLSearchParams(location.search).get('vue'), vk = M.VIEWS[q] ? q : 'tout', V = M.VIEWS[vk], ids = V.ids;
+  $('#colEy').textContent = vk === 'tout' ? 'Automne · hiver' : 'Collection';
+  $('#colH').textContent = vk === 'tout' ? 'Collection' : V.t;
+  $('#colL').textContent = V.l;
+  if (vk !== 'tout') document.title = V.t + ' · Mabs Outfitters';
+  const cats = ['Tout', ...new Set(ids.map(id => P[id].cat))];
   const ed = `<article class="ed" data-cat="*">
       <a class="ar" href="${M.url('trench-olive')}" data-piece="trench-olive"><img src="img/look-olive.webp?v=3" alt="Un mannequin en trench long olive, blouse à pois et jean large" loading="lazy"></a>
       <div><span class="eyebrow tick">Le look</span><h2 class="display">Olive, pois et denim.</h2><p>Le trench long ouvert sur la blouse à pois, avec le jean large. Trois pièces, une tenue, <span class="num">${M.fmt(P['trench-olive'].p + P.pois.p + P.jean.p)}</span>.</p>
       <button class="btn ghost" type="button" data-look="trench-olive,pois,jean">Toute la tenue</button></div></article>`;
-  const cards = M.COL.map(id => M.cardHtml(id).replace('<article class="card ', `<article data-cat="${P[id].cat}" class="card `));
-  cards.splice(3, 0, ed);
+  const cards = ids.map(id => M.cardHtml(id).replace('<article class="card ', `<article data-cat="${P[id].cat}" class="card `));
+  if (vk === 'tout') cards.splice(4, 0, ed);
   $('#arcade').innerHTML = cards.join('');
   $$('[data-look]').forEach(b => b.onclick = () => M.openLook(b.dataset.look.split(','), 'Toute la tenue'));
 
@@ -46,12 +52,10 @@
     const b = $(`#filters [data-f="${c}"]`) || $('#filters [data-f="Tout"]'); c = b.dataset.f;
     $$('#filters button').forEach(o => o.setAttribute('aria-pressed', o === b)); movePill(b);
     const run = () => {
-      let k = 0;
-      $$('#arcade > *').forEach(el => { const show = c === 'Tout' ? true : el.dataset.cat === c; el.classList.toggle('hide', !show); if (!show) return;
-        if (el.classList.contains('ed')) { k = 0; return } el.classList.toggle('mid', k % 3 === 1); k++ });
+      $$('#arcade > *').forEach(el => el.classList.toggle('hide', c !== 'Tout' && el.dataset.cat !== c));
     };
     if (document.startViewTransition && !M.RM) document.startViewTransition(run); else run();
-    history.replaceState(null, '', c === 'Tout' ? location.pathname : '#' + encodeURIComponent(c));
+    history.replaceState(null, '', location.pathname + location.search + (c === 'Tout' ? '' : '#' + encodeURIComponent(c)));
   };
   $$('#filters button').forEach(b => b.onclick = () => apply(b.dataset.f));
   $$('#arcade > *').forEach((el, i) => el.style.viewTransitionName = 'tile' + i);

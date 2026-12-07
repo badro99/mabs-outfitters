@@ -12,14 +12,21 @@ window.Mabs = window.Mabs || {};
   M.clamp = clamp;
 
   /* sprite (icons + logo symbols) */
-  fetch('assets/sprite.svg?v=2').then(r => r.text()).then(t => { const d = document.createElement('div'); d.setAttribute('aria-hidden', 'true'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; d.innerHTML = t; document.body.prepend(d) }).catch(() => {});
+  fetch('assets/sprite.svg?v=3').then(r => r.text()).then(t => { const d = document.createElement('div'); d.setAttribute('aria-hidden', 'true'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; d.innerHTML = t; document.body.prepend(d) }).catch(() => {});
   const ic = (id, cls = 'ic') => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
   M.ic = ic;
 
   /* header + phone menu */
   const page = document.body.dataset.page || '';
-  const NAV = [['index.html#vitrine', 'La vitrine', 'vitrine'], ['collection.html', 'Collection', 'collection'], ['boutique.html', 'La boutique', 'boutique']];
-  const navLinks = cls => NAV.map(([h, t, k]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}${cls ? ` class="${cls}"` : ''}>${t}</a>`).join('');
+  /* the collection is reached three ways: new arrivals, best sellers, everything (collection.html?vue=…) */
+  const onCol = /collection\.html$/.test(location.pathname), vue = new URLSearchParams(location.search).get('vue') || 'tout';
+  const cur = k => onCol && vue === k ? ' aria-current="page"' : '';
+  const viewLinks = cls => Object.entries(M.VIEWS).map(([k, v]) => `<a href="${M.viewUrl(k)}"${cur(k)}${cls ? ` class="${cls}"` : ''}>${v.t}</a>`).join('');
+  const navLinks = () => `<a href="index.html#vitrine">La vitrine</a>
+    <div class="dd"><a href="${M.viewUrl('tout')}"${onCol ? ' aria-current="page"' : ''} aria-haspopup="true">Collection</a><div class="dd-menu">${viewLinks()}</div></div>
+    <a href="boutique.html"${page === 'boutique' ? ' aria-current="page"' : ''}>La boutique</a>`;
+  /* the shop's social accounts, as their logos */
+  M.socHtml = (cls = '') => `<span class="soc ${cls}">${M.SHOP.soc.map(([k, t, u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${t}"><svg class="ic" aria-hidden="true"><use href="#s-${k}"/></svg></a>`).join('')}</span>`;
   document.body.insertAdjacentHTML('afterbegin', `
 <header class="hd" id="hd">
   <a class="logo" href="index.html" aria-label="Mabs Outfitters, accueil"><svg aria-hidden="true"><use href="#mk"/></svg></a>
@@ -30,14 +37,14 @@ window.Mabs = window.Mabs || {};
   </div>
 </header>
 <div class="mnav" id="mnav" aria-hidden="true">
-  <nav aria-label="Menu">${navLinks('display')}</nav>
-  <p class="mnav-foot"><a href="${M.wa('Bonjour Mabs,')}" target="_blank" rel="noopener">${ic('i-chat')}WhatsApp ${M.SHOP.waTxt}</a><a href="https://www.instagram.com/${M.SHOP.ig}/" target="_blank" rel="noopener">${ic('i-photo')}@${M.SHOP.ig}</a></p>
+  <nav aria-label="Menu">${viewLinks('display')}<i class="mnav-sep" aria-hidden="true"></i><a class="display" href="index.html#vitrine">La vitrine</a><a class="display" href="boutique.html"${page === 'boutique' ? ' aria-current="page"' : ''}>La boutique</a></nav>
+  <div class="mnav-foot"><a href="${M.wa('Bonjour Mabs,')}" target="_blank" rel="noopener">${ic('i-chat')}WhatsApp ${M.SHOP.waTxt}</a>${M.socHtml()}</div>
 </div>`);
   const mnav = $('#mnav'), menuBtn = $('#menuBtn');
   const setMenu = on => { mnav.classList.toggle('on', on); menuBtn.setAttribute('aria-expanded', on); mnav.setAttribute('aria-hidden', !on); document.body.classList.toggle('menu-on', on) };
   menuBtn.onclick = () => setMenu(!mnav.classList.contains('on'));
   // a link to the page you are on just closes the menu; any tap outside the links closes it too, and you stay where you were
-  $$('a', mnav).forEach(a => a.addEventListener('click', e => { const here = p => p.replace(/index\.html$/, ''); if (here(a.pathname) === here(location.pathname) && !a.hash && a.target !== '_blank') e.preventDefault(); setMenu(false) }));
+  $$('a', mnav).forEach(a => a.addEventListener('click', e => { const here = p => p.replace(/index\.html$/, ''); if (here(a.pathname) === here(location.pathname) && a.search === location.search && !a.hash && a.target !== '_blank') e.preventDefault(); setMenu(false) }));
   document.addEventListener('click', e => { if (mnav.classList.contains('on') && !e.target.closest('#mnav a, #menuBtn')) setMenu(false) });
 
   /* footer */
@@ -48,7 +55,7 @@ window.Mabs = window.Mabs || {};
       <div class="big" data-reveal><svg viewBox="0 0 2400 1467" role="img" aria-label="Mabs Outfitters"><use href="#lk"/></svg></div>
       <div class="ft-grid">
         <div><span class="eyebrow">La boutique</span><p><a href="${M.SHOP.maps}" target="_blank" rel="noopener">${ic('i-pin')}${M.SHOP.addr}</a><br><span class="ft-hours">${M.SHOP.hours}</span><br><a href="tel:${M.SHOP.tel}">${ic('i-call')}<span class="num">${M.SHOP.telTxt}</span></a></p></div>
-        <div><span class="eyebrow">Nous écrire</span><p><a href="https://wa.me/${M.SHOP.wa}" target="_blank" rel="noopener">${ic('i-chat')}WhatsApp <span class="num">${M.SHOP.waTxt}</span></a><br><a href="https://www.instagram.com/${M.SHOP.ig}/" target="_blank" rel="noopener">${ic('i-photo')}@${M.SHOP.ig}</a><span class="ft-soc">Instagram · <a href="https://www.tiktok.com/@${M.SHOP.ig}" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.facebook.com/${M.SHOP.ig}" target="_blank" rel="noopener">Facebook</a></span></p></div>
+        <div><span class="eyebrow">Nous écrire</span><p><a href="https://wa.me/${M.SHOP.wa}" target="_blank" rel="noopener">${ic('i-chat')}WhatsApp <span class="num">${M.SHOP.waTxt}</span></a><br><a href="https://www.instagram.com/${M.SHOP.ig}/" target="_blank" rel="noopener">${ic('i-photo')}@${M.SHOP.ig}</a>${M.socHtml('ft-soc')}</p></div>
         <div><span class="eyebrow">Échanges</span><p style="max-width:34ch">Échange sous 3 jours après l'achat. Le bon d'avoir reste valable 15 jours, l'avance 10 jours.</p></div>
       </div>
       <div class="note"><span>© Mabs Outfitters, ${M.SHOP.city}</span><a class="ft-kiwi" href="https://kiwi-os.com/fr/boutique-en-ligne/" target="_blank" rel="noopener">Boutique en ligne et caisse Kiwi</a></div>
@@ -93,15 +100,16 @@ window.Mabs = window.Mabs || {};
     location.href = M.url(id);
   };
 
-  /* product card: the piece floating in a niche of the wall */
+  /* product card: the piece on a plain off-white tile, then its name, price and colour */
   M.cardHtml = (id, cls = '') => {
-    const x = P[id], n = M.stockOf(id);
+    const x = P[id], n = M.stockOf(id), isNew = (M.NEW || []).includes(id);
     return `<article class="card ${cls}" data-id="${id}">
       <div class="ph-wrap"><a class="ph" href="${M.url(id)}" data-piece="${id}" aria-label="${x.n}, ${fmt(x.p)}">
         <img class="pk" src="${x.cut}" alt="" loading="lazy" draggable="false"></a>
+        ${isNew ? '<span class="badge">Nouveau</span>' : ''}
         <button class="add" type="button" data-quick="${id}" aria-label="Aperçu rapide, ${x.n}">${ic('i-add')}</button></div>
       <div class="meta"><b>${x.n}</b><span class="num">${fmt(x.p)}</span></div>
-      <div class="sub">${x.cat} · ${n <= 2 ? (n === 1 ? 'dernière pièce' : 'plus que 2') : n + ' en boutique'}</div>
+      <div class="sw"><i style="--c:${x.hex}" title="${x.color}"></i><span>${x.color}</span>${n <= 2 ? `<em>${n === 1 ? 'Dernière pièce' : 'Plus que 2'}</em>` : ''}</div>
     </article>`;
   };
   M.bindCards = () => {};

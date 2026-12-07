@@ -4,6 +4,13 @@ window.Mabs = window.Mabs || {};
   const M = Mabs;
   M.SHOP = { wa: '212606537888', waTxt: '06 06 53 78 88', tel: '+212539932082', telTxt: '05 39 93 20 82', ig: 'mabs.outfitters', city: 'Tanger', addr: 'Rue al Moutanabi, Tanger', hours: 'Tous les jours, 11 h 30 à 1 h', maps: 'https://www.google.com/maps/search/?api=1&query=35.7798,-5.8106' };
   M.wa = t => 'https://wa.me/' + M.SHOP.wa + '?text=' + encodeURIComponent(t);
+  /* the shop's social accounts: one place to change a link */
+  M.SHOP.soc = [
+    ['instagram', 'Instagram', 'https://www.instagram.com/' + M.SHOP.ig + '/'],
+    ['tiktok', 'TikTok', 'https://www.tiktok.com/@' + M.SHOP.ig],
+    ['facebook', 'Facebook', 'https://www.facebook.com/' + M.SHOP.ig],
+    ['whatsapp', 'WhatsApp', 'https://wa.me/' + M.SHOP.wa]
+  ];
   M.fmt = n => n.toLocaleString('fr-FR').replace(/ | /g, ' ') + ' MAD';
   M.url = id => 'produit.html?p=' + id;
 
@@ -104,6 +111,15 @@ window.Mabs = window.Mabs || {};
     'trench-olive', 'pois', 'jean', 'maille', 'jupe', 'trench-camel', 'cuir', 'pantalon', 'polo'];
   M.HERO = [['trench-bordeaux', 'mariniere', 'pantalon-marine'], ['manteau-cuir', 'pull-raye', 'jean-clair'], ['doudoune', 'colroule-noir', 'jean-noir']];
   M.VIT = ['trench-camel', 'polo', 'jean', 'cuir', 'pantalon'];
+  /* the three ways into the collection, from the menu: the season's new arrivals, the best sellers, everything */
+  M.NEW = ['trench-bordeaux', 'mariniere', 'pantalon-marine', 'manteau-cuir', 'pull-raye', 'jean-clair', 'doudoune', 'colroule-noir', 'jean-noir'];
+  M.BEST = ['trench-camel', 'jean', 'cuir', 'maille', 'pantalon', 'pois', 'trench-olive', 'jupe'];
+  M.VIEWS = {
+    nouveautes: { t: 'Nouvelle collection', l: 'Les dernières pièces arrivées en boutique, en petites quantités.', ids: M.NEW },
+    'meilleures-ventes': { t: 'Meilleures ventes', l: 'Les pièces qui partent le plus vite en boutique, à Tanger.', ids: M.BEST },
+    tout: { t: 'Tout voir', l: 'Toutes les pièces de la saison, en petites quantités. Toutes en boutique, à Tanger.', ids: M.COL }
+  };
+  M.viewUrl = k => 'collection.html?vue=' + k;
   M.stockOf = id => Object.values(M.P[id].left).reduce((s, n) => s + n, 0);
   M.firstSize = id => M.P[id].sz.find(s => !M.P[id].out.includes(s) && (M.P[id].left[s] ?? 1) > 0) || M.P[id].sz[0];
 })();
