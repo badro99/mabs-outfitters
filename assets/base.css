@@ -107,6 +107,7 @@ section{position:relative}
 .ft-hours{display:block;font-size:13px;opacity:.6;padding-left:32px;margin-bottom:4px}
 .ft-soc{display:block;font-size:13px;opacity:.6;padding-left:32px}.ft-soc a{display:inline;padding:0;opacity:1;text-decoration:underline;text-underline-offset:3px}
 .ft .note{margin-top:60px;opacity:.5;font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.ft .note .ft-kiwi{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:700px){.ft-grid{grid-template-columns:1fr}}
 
 /* drawer */

@@ -51,7 +51,7 @@ window.Mabs = window.Mabs || {};
         <div><span class="eyebrow">Nous écrire</span><p><a href="https://wa.me/${M.SHOP.wa}" target="_blank" rel="noopener">${ic('i-chat')}WhatsApp <span class="num">${M.SHOP.waTxt}</span></a><br><a href="https://www.instagram.com/${M.SHOP.ig}/" target="_blank" rel="noopener">${ic('i-photo')}@${M.SHOP.ig}</a><span class="ft-soc">Instagram · <a href="https://www.tiktok.com/@${M.SHOP.ig}" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.facebook.com/${M.SHOP.ig}" target="_blank" rel="noopener">Facebook</a></span></p></div>
         <div><span class="eyebrow">Échanges</span><p style="max-width:34ch">Échange sous 3 jours après l'achat. Le bon d'avoir reste valable 15 jours, l'avance 10 jours.</p></div>
       </div>
-      <div class="note"><span>© Mabs Outfitters, ${M.SHOP.city}</span><a href="https://kiwi-os.com" target="_blank" rel="noopener">Powered by Kiwi-os.com</a></div>
+      <div class="note"><span>© Mabs Outfitters, ${M.SHOP.city}</span><a class="ft-kiwi" href="https://kiwi-os.com/fr/boutique-en-ligne/" target="_blank" rel="noopener">Boutique en ligne et caisse Kiwi</a></div>
     </div>`;
   }
 
