@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/cabines-v8.jpg" media="(min-width:641px)"><link rel="preload" as="image" href="img/cabine-solo-v7.jpg" media="(max-width:640px)">
-<link rel="stylesheet" href="assets/base.css?v=28">
-<link rel="stylesheet" href="assets/home.css?v=28">
+<link rel="stylesheet" href="assets/base.css?v=29">
+<link rel="stylesheet" href="assets/home.css?v=29">
 </head>
 <body data-page="home">
 
@@ -185,13 +185,6 @@ l-12 25 -253 0 c-183 0 -256 -3 -265 -12z"/></g></g></svg>
     </div>
   </section>
 
-  <section class="collection" id="collection" aria-labelledby="col-h">
-    <div class="wrap"><div class="sec-head" data-reveal><span class="eyebrow tick">02 · La saison</span><h2 class="display" id="col-h">Collection</h2><p>Chaque pièce arrive en petite quantité. Quand une taille part, elle part. <a class="more" href="collection.html">Toute la collection <svg class="ic"><use href="#i-right"/></svg></a></p></div></div>
-    <div class="rail" id="rail" tabindex="0" aria-label="Pièces de la collection"></div>
-    <div class="rail-foot"><div class="progress"><i id="railBar"></i></div>
-      <div class="arrows"><button type="button" id="railL" aria-label="Précédent"><svg class="ic"><use href="#i-left"/></svg></button><button type="button" id="railR" aria-label="Suivant"><svg class="ic"><use href="#i-right"/></svg></button></div></div>
-  </section>
-
   <section class="looks" id="looks" aria-labelledby="lk-h">
     <!-- a second window: the photo is the section, two looks on the right, the words on the bare wall at left -->
     <div class="lk-stage">
@@ -204,11 +197,18 @@ l-12 25 -253 0 c-183 0 -256 -3 -265 -12z"/></g></g></svg>
         <button class="hot" style="--x:80.5%;--y:72.7%;--mx:71.3%;--my:68.5%" data-q="jupe" aria-label="Jupe plissée en daim"><span class="tip">Jupe plissée en daim</span></button>
       </div>
       <div class="lk-side" data-reveal>
-        <span class="eyebrow tick">03 · Les looks de la semaine</span>
+        <span class="eyebrow tick">02 · Les looks de la semaine</span>
         <h2 class="display" id="lk-h">Deux façons de porter l’hiver.</h2>
         <div class="lk-looks" id="lkLooks"></div>
       </div>
     </div>
+  </section>
+
+  <section class="collection" id="collection" aria-labelledby="col-h">
+    <div class="wrap"><div class="sec-head" data-reveal><span class="eyebrow tick">03 · La saison</span><h2 class="display" id="col-h">Collection</h2><p>Chaque pièce arrive en petite quantité. Quand une taille part, elle part. <a class="btn col-all" href="collection.html?vue=tout">Voir toute la collection <svg class="ic"><use href="#i-right"/></svg></a></p></div></div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Pièces de la collection"></div>
+    <div class="rail-foot"><div class="progress"><i id="railBar"></i></div>
+      <div class="arrows"><button type="button" id="railL" aria-label="Précédent"><svg class="ic"><use href="#i-left"/></svg></button><button type="button" id="railR" aria-label="Suivant"><svg class="ic"><use href="#i-right"/></svg></button></div></div>
   </section>
 
   <footer data-shell></footer>

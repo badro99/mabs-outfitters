@@ -1,7 +1,7 @@
 /* ── intro ──────────────────────────────────────────────── */
 .intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--wall) url(../img/wall-plaster.webp) 0 0/var(--tile) repeat;transition:clip-path 1s var(--ease)}
 .intro.out{clip-path:inset(0 0 100% 0)}
-.intro svg{width:min(30vw,170px);height:auto;color:var(--ink);overflow:visible}
+.intro svg{width:min(20vw,110px);height:auto;color:var(--ink);overflow:visible}
 .intro .m path{fill:transparent;stroke:currentColor;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;
   animation:draw .95s var(--ease) forwards, fill .4s ease .8s forwards}
 .intro .m path:nth-child(2){animation-delay:.08s,.84s}.intro .m path:nth-child(3){animation-delay:.16s,.88s}.intro .m path:nth-child(4){animation-delay:.24s,.92s}
@@ -66,6 +66,11 @@ body.dark[data-page=home] .bag-btn .n{background:var(--ivory);color:var(--ink)}
 .sec-head .tick{grid-column:1/-1}
 .sec-head h2{font-size:clamp(48px,7.4vw,124px)}
 .sec-head p{max-width:32ch;justify-self:end;font-size:16px}
+/* the way into the whole collection: a full button, easy to hit */
+.sec-head .col-all{display:flex;width:max-content;margin-top:22px;height:56px;padding:0 30px;font-size:14px}
+.sec-head .col-all .ic{width:20px;height:20px}
+.sec-head .col-all{white-space:nowrap}
+@media (max-width:700px){.sec-head p:has(.col-all){max-width:none}.sec-head .col-all{width:100%;justify-content:space-between}}
 .sec-head.center{grid-template-columns:1fr;text-align:center;justify-items:center}
 .sec-head.center p{justify-self:center}
 @media (max-width:700px){.sec-head{grid-template-columns:1fr}.sec-head p{justify-self:start}}
@@ -102,11 +107,11 @@ body.dark[data-page=home] .bag-btn .n{background:var(--ivory);color:var(--ink)}
 }
 
 /* ── collection rail ───────────────────────────────────── */
-/* under la vitrine the page goes back to plain white: the plaster fades out over the top of the collection, then it is white to the footer */
+/* after the looks the page goes back to plain white: the plaster fades out over the top of the collection, then it is white to the footer */
 .collection{padding:16vh 0 14vh;background:linear-gradient(rgba(255,255,255,0),#fff 15vh)}
 
 /* ── les looks: a second window, the photo is the section, the words on the bare wall at left ── */
-.looks{position:relative;padding:2vh 0 12vh;background:#fff}
+.looks{position:relative;margin-top:6vh}
 .lk-stage{position:relative}
 .lk-photo{position:relative;aspect-ratio:1536/880;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}
 .lk-photo picture,.lk-photo img{display:block;width:100%;height:100%;object-fit:cover}
