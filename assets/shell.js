@@ -16,24 +16,20 @@ window.Mabs = window.Mabs || {};
   const ic = (id, cls = 'ic') => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
   M.ic = ic;
 
-  /* header + phone menu */
+  /* header: menu (left), logo (centre), bag (right) on every screen; every link lives in the menu */
   const page = document.body.dataset.page || '';
   /* the collection is reached three ways: new arrivals, best sellers, everything (collection.html?vue=…) */
   const onCol = /collection\.html$/.test(location.pathname), vue = new URLSearchParams(location.search).get('vue') || 'tout';
   const cur = k => onCol && vue === k ? ' aria-current="page"' : '';
   const viewLinks = cls => Object.entries(M.VIEWS).map(([k, v]) => `<a href="${M.viewUrl(k)}"${cur(k)}${cls ? ` class="${cls}"` : ''}>${v.t}</a>`).join('');
-  const navLinks = () => `<a href="index.html#vitrine">La vitrine</a>
-    <div class="dd"><a href="${M.viewUrl('tout')}"${onCol ? ' aria-current="page"' : ''} aria-haspopup="true">Collection</a><div class="dd-menu">${viewLinks()}</div></div>
-    <a href="boutique.html"${page === 'boutique' ? ' aria-current="page"' : ''}>La boutique</a>`;
   /* the shop's social accounts, as their logos */
   M.socHtml = (cls = '') => `<span class="soc ${cls}">${M.SHOP.soc.map(([k, t, u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${t}"><svg class="ic" aria-hidden="true"><use href="#s-${k}"/></svg></a>`).join('')}</span>`;
   document.body.insertAdjacentHTML('afterbegin', `
 <header class="hd" id="hd">
+  <button class="menu-btn" type="button" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
   <a class="logo" href="index.html" aria-label="Mabs Outfitters, accueil"><svg aria-hidden="true"><use href="#mk"/></svg></a>
-  <nav class="nav eyebrow" aria-label="Principale">${navLinks()}</nav>
   <div class="hd-r">
     <button class="bag-btn eyebrow" type="button" id="bagBtn" aria-label="Ouvrir le panier">${ic('i-bag')}<span class="bag-lab">Panier</span><span class="n num" id="bagN">0</span></button>
-    <button class="menu-btn" type="button" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
   </div>
 </header>
 <div class="mnav" id="mnav" aria-hidden="true">
