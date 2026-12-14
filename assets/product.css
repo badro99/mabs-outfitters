@@ -10,9 +10,11 @@
 .thumbs button img.cutout{inset:6% 8%;width:84%;height:88%;object-fit:contain}
 .thumbs button[aria-current=true]{opacity:1;box-shadow:inset 0 -2px 0 var(--ink)}
 .thumbs button:hover{opacity:1}
-.stage{position:relative;align-self:end;justify-self:center;width:min(100%,calc((100svh - 120px)*.8));aspect-ratio:4/5;cursor:zoom-in;overflow:hidden;background:var(--tile-bg)}
+.stage{position:relative;align-self:end;justify-self:center;width:min(100%,calc((100svh - 120px)*.8));aspect-ratio:4/5;overflow:hidden;background:var(--tile-bg)}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .stage img.cutout{inset:6% 8%;width:84%;height:88%;object-fit:contain;object-position:50% 50%}
+/* the mannequin stands close: head near the top, enlarged so the tile crops below the ankles */
+.stage img.mq{inset:auto;top:1%;left:50%;width:auto;height:116%;aspect-ratio:4/5;translate:-50% 0}
 .stage img.incoming{clip-path:inset(0 50% 0 50%);transition:clip-path 1s cubic-bezier(.62,0,.18,1.04)}
 .stage img.incoming.in{clip-path:inset(0 0 0 0)}
 /* the piece lights up: two LED strips draw down, the photo warms, a hang tag swings in */
@@ -37,10 +39,6 @@
 .hush.on{opacity:1}
 .stage .led,.stage .warm,.stage .tag,.hush{display:none}
 .stage .count{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.88);padding:6px 10px 5px;border-radius:999px;line-height:1;z-index:4;font-size:12px;letter-spacing:.24em;color:var(--ink-2)}
-/* loupe */
-.loupe{position:absolute;z-index:4;background-color:var(--tile-bg);width:190px;height:240px;border-radius:2px;pointer-events:none;opacity:0;transition:opacity .25s ease;
-  box-shadow:0 0 0 1px var(--line),0 20px 40px -14px rgba(0,0,0,.3);background-repeat:no-repeat;translate:-50% -50%}
-.stage:hover .loupe{opacity:1}
 
 /* info column */
 .info{padding-top:6vh}
@@ -110,10 +108,11 @@ details.acc .acc-b{padding:0 0 22px;color:var(--ink-2);max-width:44ch}
   .gal figure{flex:0 0 86%;aspect-ratio:4/5;scroll-snap-align:center;position:relative;background:var(--tile-bg);overflow:hidden}
   .gal figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .gal figure img.cutout{inset:6% 8%;width:84%;height:88%;object-fit:contain}
+  .gal figure img.mq{inset:auto;top:1%;left:50%;width:auto;height:116%;aspect-ratio:4/5;translate:-50% 0}
   .dots-nav{display:flex;justify-content:center;gap:8px;margin-top:14px}
   .dots-nav i{width:6px;height:6px;border-radius:50%;background:var(--ink);opacity:.2;transition:opacity .3s,width .4s var(--spring)}
   .dots-nav i.on{opacity:.8;width:18px;border-radius:3px}
-  .stage .led,.stage .count,.loupe,.stage>img,.stage .warm,.stage .tag,.hush{display:none}
+  .stage .led,.stage .count,.stage>img,.stage .warm,.stage .tag,.hush{display:none}
   .more-pieces{padding-bottom:4vh}
   body:has(.pdp) .ft{padding-bottom:110px}
   .with .btn{font-size:12px;letter-spacing:.1em}

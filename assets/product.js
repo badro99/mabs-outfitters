@@ -1,4 +1,4 @@
-/* Mabs · product page: arch viewer with curtain wipe and arch loupe, sizes with stock, LED on choice. */
+/* Mabs · product page: photo viewer with curtain wipe, sizes with stock. */
 (() => {
   const M = Mabs, P = M.P, fmt = M.fmt, $ = M.$, $$ = M.$$, RM = M.RM, ic = M.ic;
   const id = new URLSearchParams(location.search).get('p');
@@ -8,15 +8,16 @@
 
   /* images: mannequin front, macro, mannequin back, the piece floating on the wall */
   const shots = [
-    { src: x.model, alt: x.n + ', sur mannequin, de face', cut: true },
+    { src: x.model, alt: x.n + ', sur mannequin, de face', cut: true, mq: true },
     { src: x.macro, alt: x.n + ', la matière de près' },
-    { src: x.back, alt: x.n + ', sur mannequin, de dos', cut: true },
+    { src: x.back, alt: x.n + ', sur mannequin, de dos', cut: true, mq: true },
     { src: x.cut, alt: x.n + ', la pièce seule', cut: true },
   ];
+  const cls = s => (s.cut ? 'cutout' : '') + (s.mq ? ' mq' : '');
   const stage = $('#stage');
   let cur = 0;
   const main = document.createElement('img');
-  main.src = shots[0].src; main.alt = shots[0].alt; if (shots[0].cut) main.className = 'cutout'; main.style.viewTransitionName = 'piece';
+  main.src = shots[0].src; main.alt = shots[0].alt; main.className = cls(shots[0]); main.style.viewTransitionName = 'piece';
   stage.prepend(main);
   $('#thumbs').innerHTML = shots.map((s, i) => `<button type="button" aria-label="Photo ${i + 1}" aria-current="${i === 0}"><img src="${s.src}" alt="" class="${s.cut ? 'cutout' : ''}"></button>`).join('');
   const count = () => $('#count').textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(shots.length).padStart(2, '0');
@@ -25,32 +26,18 @@
     if (i === cur) return; cur = i;
     $$('#thumbs button').forEach((b, k) => b.setAttribute('aria-current', k === i));
     const s = shots[i], nx = document.createElement('img');
-    nx.src = s.src; nx.alt = s.alt; nx.className = 'incoming' + (s.cut ? ' cutout' : '');
+    nx.src = s.src; nx.alt = s.alt; nx.className = 'incoming ' + cls(s);
     stage.querySelectorAll(':scope > img').forEach(o => o.style.viewTransitionName = '');
     main.after(nx);
     const done = () => { stage.querySelectorAll(':scope > img').forEach(o => { if (o !== nx) o.remove() }); nx.classList.remove('incoming', 'in') };
     if (RM) done(); else { nx.decode().catch(() => {}).then(() => requestAnimationFrame(() => { nx.classList.add('in'); setTimeout(done, 1050) })) }
-    count(); loupeSrc = s.src; loupeCut = !!s.cut;
+    count();
   };
   $$('#thumbs button').forEach((b, i) => b.onclick = () => show(i));
   addEventListener('keydown', e => { if (e.target.closest('input,textarea')) return; if (e.key === 'ArrowDown' || e.key === 'ArrowRight') show(Math.min(shots.length - 1, cur + 1)); if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') show(Math.max(0, cur - 1)) });
 
-  /* arch loupe (2x) */
-  const loupe = $('#loupe'); let loupeSrc = shots[0].src, loupeCut = !!shots[0].cut;
-  stage.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
-    const r = stage.getBoundingClientRect(), lx = e.clientX - r.left, ly = e.clientY - r.top, z = 2.2;
-    loupe.style.left = lx + 'px'; loupe.style.top = ly + 'px';
-    loupe.style.backgroundImage = `url(${loupeSrc})`;
-    const img = stage.querySelector(':scope > img:last-of-type'); const iw = img.naturalWidth || 1000, ih = img.naturalHeight || 1250;
-    const s = loupeCut ? Math.min(r.width * .8 / iw, r.height * .87 / ih) : Math.max(r.width / iw, r.height / ih);
-    const dw = iw * s, dh = ih * s, ox = (r.width - dw) / 2, oy = loupeCut ? r.height * .09 : (r.height - dh) / 2;
-    loupe.style.backgroundSize = `${dw * z}px ${dh * z}px`;
-    loupe.style.backgroundPosition = `${-((lx - ox) * z - 90)}px ${-((ly - oy) * z - 115)}px`;
-  });
-
   /* phone gallery */
-  $('#gal').innerHTML = shots.map(s => `<figure><img src="${s.src}" alt="${s.alt}" class="${s.cut ? 'cutout' : ''}" loading="lazy"></figure>`).join('');
+  $('#gal').innerHTML = shots.map(s => `<figure><img src="${s.src}" alt="${s.alt}" class="${cls(s)}" loading="lazy"></figure>`).join('');
   $('#dots').innerHTML = shots.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('');
   $('#gal').addEventListener('scroll', () => { const g = $('#gal'), i = Math.round(g.scrollLeft / (g.firstElementChild.getBoundingClientRect().width + 10)); $$('#dots i').forEach((d, k) => d.classList.toggle('on', k === i)) }, { passive: true });
 
