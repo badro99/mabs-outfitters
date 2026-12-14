@@ -125,7 +125,7 @@ section{position:relative}
 /* drawer */
 .scrim{position:fixed;inset:0;z-index:70;background:rgba(30,25,21,.35);opacity:0;pointer-events:none;transition:opacity .5s ease;backdrop-filter:blur(2px)}
 .scrim.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(100%,480px);background:var(--sand);transform:translateX(100%);transition:transform .7s var(--ease);
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(100%,480px);background:#fff;transform:translateX(100%);transition:transform .7s var(--ease);
   display:flex;flex-direction:column;box-shadow:-30px 0 80px -30px rgba(0,0,0,.35)}
 .drawer.on{transform:none}
 .drawer:not(.on){visibility:hidden;box-shadow:none;transition:transform .7s var(--ease),visibility 0s .7s,box-shadow 0s .7s}
@@ -133,9 +133,9 @@ section{position:relative}
 .dr-x{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
 .dr-x:hover{background:rgba(46,38,32,.07)}
 .dr-body{overflow:auto;padding:0 22px 22px;flex:1}
-.dr-img{aspect-ratio:1/1;border-radius:50% 50% 4px 4px/50% 50% 4px 4px;overflow:hidden;background:var(--wall) url(../img/wall-plaster.webp) 0 0/var(--tile);margin-bottom:22px}
-/* the whole piece, floating on the plaster: never cropped */
-.dr-img img{width:100%;height:100%;object-fit:contain;padding:7% 0 4%;filter:drop-shadow(0 16px 14px rgba(46,38,32,.28))}
+.dr-img{display:block;aspect-ratio:1/1;overflow:hidden;background:var(--tile-bg);margin-bottom:22px}
+/* the whole piece on the off-white tile: never cropped */
+.dr-img img{width:100%;height:100%;object-fit:contain;padding:6% 0}
 .dr-body h3{font-size:36px;margin-bottom:6px}
 .dr-body .price{font-size:18px;margin-bottom:18px}
 .dr-body .desc{margin-bottom:24px;color:var(--ink-2)}
@@ -255,3 +255,5 @@ body:not(.dark) section[data-dark]>*{opacity:.08}
 
 /* white pages: the collection page, and every stretch under la vitrine */
 html.white{background:#fff}
+/* on white pages the header blur gets a white veil, so a dark photo passing under it fades to white instead of a dark smudge */
+html.white .hd::before{background:rgba(255,255,255,.82)}
